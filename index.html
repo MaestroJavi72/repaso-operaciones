@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Repaso de operaciones · 3.º a 6.º de Primaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2440; --navy2:#2C3A63; --gold:#F2C14E; --gold2:#FBE7B0; --red:#E8505B;
+  --green:#2E9E6B; --cream:#F7F4EC; --card:#FFFFFF; --muted:#5E6782;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Fredoka','Segoe UI Rounded','Arial Rounded MT Bold',system-ui,sans-serif;background:var(--cream);color:var(--navy);
+  font-size:clamp(16px,1.25vw + 8px,26px);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:none}
+header{display:flex;align-items:center;gap:.6em;padding:.45em .9em;background:var(--navy);color:#fff;min-height:3em}
+header h1{font-size:1.15em;margin:0;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+header h1 span{color:var(--gold)}
+header .chip{background:var(--navy2);border-radius:999px;padding:.15em .7em;font-size:.8em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45vw}
+header .sp{flex:1}
+.hbtn{background:var(--navy2);color:#fff;border-radius:999px;padding:.3em .75em;font-size:.85em;display:inline-flex;align-items:center;gap:.35em}
+.hbtn:hover{background:#3a4a7c}
+.hbtn b{color:var(--gold)}
+main{padding:1em;max-width:1400px;margin:0 auto}
+
+/* ---------- Panel docente ---------- */
+.panel{display:grid;gap:1em}
+.card{background:var(--card);border-radius:var(--r);padding:1em 1.2em;box-shadow:0 2px 0 rgba(27,36,64,.08),0 6px 18px rgba(27,36,64,.06)}
+.card h2{margin:0 0 .55em;font-size:1em;font-weight:600;color:var(--navy)}
+.card h2 small{font-weight:400;color:var(--muted);font-size:.8em}
+.opts{display:flex;flex-wrap:wrap;gap:.5em}
+.opt{background:var(--cream);border:3px solid transparent;border-radius:14px;padding:.5em 1em;font-weight:500;min-width:3.5em}
+.opt:hover{border-color:var(--gold2)}
+.opt[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.opt .sg{display:inline-block;font-weight:700;color:var(--gold);margin-right:.25em}
+.opt[aria-pressed="false"] .sg{color:var(--red)}
+.resumen{margin-top:.7em;background:var(--gold2);border-radius:12px;padding:.5em .8em;font-weight:500}
+.ajustes{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:.7em 1em}
+.ajustes label{display:flex;flex-direction:column;gap:.2em;font-size:.85em;color:var(--muted)}
+.ajustes select{font-size:1.05em;padding:.35em .5em;border-radius:10px;border:2px solid #D9DCE6;background:#fff;color:var(--navy)}
+.ajustes .check{flex-direction:row;align-items:center;gap:.5em;color:var(--navy);font-size:.95em}
+.ajustes .check input{width:1.3em;height:1.3em;accent-color:var(--navy)}
+.crit{font-size:.78em;color:var(--muted);line-height:1.45}
+.crit b{color:var(--navy)}
+.crit a{color:var(--navy2)}
+.acciones{display:flex;flex-wrap:wrap;gap:.7em;align-items:center}
+.big{font-size:1.1em;font-weight:600;border-radius:16px;padding:.65em 1.3em;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.big:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.b-gold{background:var(--gold);color:var(--navy)}
+.b-navy{background:var(--navy);color:#fff}
+.b-red{background:var(--red);color:#fff}
+.b-light{background:var(--cream);color:var(--navy)}
+.enlace{display:none;margin-top:.8em;gap:.5em;flex-wrap:wrap;align-items:center}
+.enlace.on{display:flex}
+.enlace input{flex:1;min-width:14em;font-size:.8em;padding:.5em .7em;border-radius:10px;border:2px solid var(--gold);background:#FFFCF2}
+.aviso{font-size:.78em;color:var(--red);width:100%}
+
+/* ---------- Juego ---------- */
+.juego{display:grid;grid-template-columns:1fr minmax(15em,30vw);gap:1em;align-items:start}
+@media (max-width:820px),(orientation:portrait){.juego{grid-template-columns:1fr}}
+.estado{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1em}
+.barra{flex:1;min-width:10em;height:.9em;background:#E4E1D6;border-radius:999px;overflow:hidden}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#F5D27A);border-radius:999px;transition:width .4s}
+.pill{background:var(--card);border-radius:999px;padding:.2em .8em;font-weight:600;box-shadow:0 2px 0 rgba(27,36,64,.08)}
+.pill.fuego{color:var(--red)}
+.pill.fuego.on{animation:latido .8s ease-in-out infinite}
+@keyframes latido{50%{transform:scale(1.08)}}
+.tablero{background:var(--card);border-radius:24px;padding:.5em 1em .6em;min-height:45vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;box-shadow:0 3px 0 rgba(27,36,64,.08),0 10px 30px rgba(27,36,64,.07)}
+.op{font-size:clamp(40px,min(8vw,9.5vh),128px);font-weight:600;line-height:1.08;font-variant-numeric:tabular-nums}
+.vrow{display:flex;justify-content:flex-end}
+.cell{display:inline-block;width:.64em;text-align:center}
+.sign{color:var(--red)}
+.hline{height:.07em;background:var(--navy);border-radius:.05em;margin:.06em 0 .12em}
+.box{display:flex;justify-content:flex-end;background:#F4F5F9;border:.05em dashed #B8BED0;border-radius:.16em;min-height:1.15em;padding:0;font-weight:600;color:var(--navy2)}
+.box.act{background:#FFF6DC;border:.05em solid var(--gold);box-shadow:0 0 0 .05em var(--gold2)}
+.box.act:not(.fin)::after{content:"";width:.06em;background:var(--navy);margin:.12em .04em;animation:parp 1s steps(1) infinite}
+@keyframes parp{50%{opacity:0}}
+.box.ok{background:#E3F5EC;border:.05em solid var(--green);color:var(--green)}
+.box.mal{background:#FDE8EA;border:.05em solid var(--red);color:var(--red);text-decoration:line-through;text-decoration-thickness:.06em}
+.solrow{color:var(--green)}
+/* División en caja */
+.dgrid{display:grid;grid-template-columns:auto auto;column-gap:0}
+.dd{padding-right:.18em}
+.dv{border-left:.07em solid var(--navy);border-bottom:.07em solid var(--navy);padding:0 .15em 0 .2em;display:flex}
+.dq{padding:.12em 0 0 .2em}
+.dr{display:flex;justify-content:flex-end;align-items:flex-end;padding-top:.5em;padding-right:.18em}
+.op.compacta{font-size:clamp(34px,min(6.5vw,7.2vh),100px)}
+.solh{display:flex;align-items:center;gap:.15em}
+.solh .solrow,.dr .solrow{font-size:.8em}
+.dr .box{font-size:.9em}
+.etq{font-size:.24em;font-weight:500;color:var(--muted);text-align:center;letter-spacing:.02em}
+.prueba{font-size:clamp(20px,min(3vw,3.6vh),46px);display:flex;flex-direction:column;gap:.3em;align-items:center;margin-top:.4em;padding:.5em .8em;background:#F7F8FB;border-radius:16px;width:fit-content}
+.prueba .t{font-size:.6em;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.prueba .l{display:flex;align-items:center;gap:.3em;font-weight:600;font-variant-numeric:tabular-nums}
+.prueba .box{font-size:1em;min-width:3.2em;padding:0 .2em}
+.prueba .ph{color:var(--muted)}
+.msg{min-height:2.6em;text-align:center;font-size:1.05em;font-weight:500;padding:.2em .5em;max-width:40em}
+.msg.ok{color:var(--green)}
+.msg.mal{color:var(--red)}
+.msg small{display:block;color:var(--muted);font-weight:400;font-size:.85em}
+.teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em;user-select:none}
+.tecla{background:var(--card);border-radius:18px;font-size:clamp(26px,min(4vw,6vh),56px);font-weight:600;padding:.25em 0;box-shadow:0 4px 0 #D7D3C5;color:var(--navy)}
+.tecla:active{transform:translateY(3px);box-shadow:0 1px 0 #D7D3C5}
+.tecla.ok{background:var(--green);color:#fff;box-shadow:0 4px 0 #1E7350}
+.tecla.bk{background:#EFEDE6}
+.tecla.sig{grid-column:1/-1;font-size:clamp(18px,min(2.4vw,3.6vh),32px);background:var(--gold);box-shadow:0 4px 0 #C99A2B;padding:.45em 0}
+.tecla.next{grid-column:1/-1;font-size:clamp(18px,min(2.4vw,3.6vh),32px);background:var(--navy);color:#fff;box-shadow:0 4px 0 #0E1427;padding:.45em 0}
+.tecla[disabled]{opacity:.35;pointer-events:none}
+.pop{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ---------- Fin de ronda ---------- */
+.fin-c{text-align:center;display:grid;gap:.8em;justify-items:center;padding:1.5em}
+.estrellas{font-size:clamp(48px,9vw,120px);letter-spacing:.1em}
+.estrellas .off{filter:grayscale(1);opacity:.25}
+.stats{display:flex;flex-wrap:wrap;gap:.6em;justify-content:center}
+.stat{background:var(--cream);border-radius:14px;padding:.5em 1em;min-width:7em}
+.stat b{display:block;font-size:1.6em}
+.ins-lista{display:flex;flex-wrap:wrap;gap:.6em;justify-content:center}
+.ins{background:var(--cream);border-radius:14px;padding:.4em .8em;display:flex;align-items:center;gap:.4em}
+.ins.nueva{background:var(--gold2);animation:pop .6s ease}
+.ins.no{opacity:.4;filter:grayscale(1)}
+
+/* ---------- Modal y toast ---------- */
+.modal{position:fixed;inset:0;background:rgba(27,36,64,.55);display:flex;align-items:center;justify-content:center;padding:1em;z-index:20}
+.modal .card{max-width:40em;width:100%;max-height:90vh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:1.2em;transform:translateX(-50%);background:var(--navy);color:#fff;padding:.6em 1.2em;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:30;font-weight:500;animation:pop .45s ease}
+.toast b{color:var(--gold)}
+.oculto{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Repaso de <span>operaciones</span></h1>
+  <span class="chip oculto" id="chip"></span>
+  <span class="sp"></span>
+  <button class="hbtn" id="btnPuntos" title="Mis insignias y puntos">⭐ <b id="hPuntos">0</b> · 🏅 <b id="hIns">0</b></button>
+  <button class="hbtn" id="btnFull" title="Pantalla completa">⛶</button>
+</header>
+<main id="app"></main>
+
+<script>
+'use strict';
+/* =========================================================
+   Repaso de operaciones · 3.º a 6.º de Primaria (Andalucía)
+   Un único archivo, sin servidor. El progreso se guarda solo
+   en este dispositivo (localStorage). No se envía nada.
+   ========================================================= */
+
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+const CAP = 9999;                    // 2.º ciclo: naturales hasta 9999 (MAT.2.A.2.3, MAT.2.A.4.1)
+const ciclo2 = c => c <= 4;
+
+const OPS = {
+  suma:  {nombre:'Suma',           signo:'+'},
+  resta: {nombre:'Resta',          signo:'−'},
+  mult:  {nombre:'Multiplicación', signo:'×'},
+  div:   {nombre:'División',       signo:'÷'}
+};
+const NIVELES = {cal:'🟢 Calentamiento', cur:'🟡 Curso', ret:'🔴 Reto'};
+const LLEVADAS = {sin:'Sin llevadas', con:'Con llevadas', muchas:'Muchas llevadas', mix:'Mezcla'};
+const EXACTA = {exacta:'Exactas', noexacta:'No exactas', mix:'Exactas y no exactas'};
+const CEROS = {no:'Sin ceros', mix:'A veces', si:'Siempre'};
+
+// Valores por defecto (nivel «Curso») aprobados en PROPUESTA.md
+const DEF = {
+  suma:  {3:[3,3], 4:[4,4], 5:[5,5], 6:[6,6]},
+  resta: {3:[3,3], 4:[4,4], 5:[5,5], 6:[6,6]},
+  mult:  {3:[3,1], 4:[3,2], 5:[4,2], 6:[4,3]},
+  div:   {3:[3,1], 4:[4,1], 5:[4,2], 6:[5,2]}
+};
+const DIVDEF = {3:{e:'exacta',p:false}, 4:{e:'mix',p:true}, 5:{e:'noexacta',p:true}, 6:{e:'noexacta',p:true}};
+
+const CRITERIOS = {
+  3:'<b>3.º · 2.º ciclo.</b> Criterios MAT·C2 1.2.a, 2.2.a y 4.2.a. Saberes: MAT.2.A.3.4 (suma, resta, multiplicación y división de naturales), MAT.2.A.2.5 (prueba de las operaciones) y MAT.2.A.2.3/4.1 (naturales hasta 9999).',
+  4:'<b>4.º · 2.º ciclo.</b> Criterios MAT·C2 1.2.b, 2.2.b, 2.3 y 4.2.b. Saberes: MAT.2.A.3.4 (las cuatro operaciones), MAT.2.A.2.5 (prueba de las operaciones) y MAT.2.A.2.3/4.1 (naturales hasta 9999).',
+  5:'<b>5.º · 3.er ciclo.</b> Criterios MAT·C3 1.2.a, 2.3.a y 4.2.a. Saberes: MAT.3.A.3.4 (operaciones con flexibilidad y sentido, también escritas) y MAT.3.A.2.5 (pruebas y coherencia del resultado).',
+  6:'<b>6.º · 3.er ciclo.</b> Criterios MAT·C3 1.2.b, 2.3.b y 4.2.b. Saberes: MAT.3.A.3.4 (operaciones con flexibilidad y sentido, también escritas) y MAT.3.A.2.5 (pruebas y coherencia del resultado).'
+};
+
+/* ---------------- Configuración ---------------- */
+function limites(c, op){
+  const c2 = ciclo2(c);
+  if (op === 'suma' || op === 'resta') return {a:[1, c2?4:7], b:[1, c2?4:7]};
+  if (op === 'mult') return {a:[1, c2?4:5], b:[1, c2?2:3]};
+  return {a:[3, c2?4:5], b:[1, 2]};
+}
+const clampInt = (v, [lo, hi], def) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : def; };
+const pick = (v, obj, def) => Object.prototype.hasOwnProperty.call(obj, v) ? v : def;
+
+function normalize(x){
+  const c = [3,4,5,6].includes(+x.c) ? +x.c : 4;
+  const op = pick(x.op, OPS, 'suma');
+  const L = limites(c, op);
+  const d = DEF[op][c];
+  let a = clampInt(x.a, L.a, d[0]), b = clampInt(x.b, L.b, d[1]);
+  if (op === 'resta' && b > a) b = a;
+  // 2.º ciclo: el producto debe poder quedar en 9999 o menos
+  if (op === 'mult' && ciclo2(c) && a + b > 5) b = Math.max(1, 5 - a);
+  return {
+    c, op, a, b,
+    niv: pick(x.niv, {cal:1, cur:1, ret:1, per:1}, 'cur'),
+    l: pick(x.l, LLEVADAS, op === 'mult' ? 'mix' : 'con'),
+    e: pick(x.e, EXACTA, 'mix'),
+    p: x.p === true || x.p === '1' || x.p === 1,
+    z: pick(x.z, CEROS, 'mix'),
+    r: [5,10,15,20].includes(+x.r) ? +x.r : 10
+  };
+}
+
+function preset(c, op, niv){
+  const [a, b] = DEF[op][c];
+  const g = {c, op, niv, a, b, l: op === 'mult' ? 'mix' : 'con', e:'mix', p:false, z:'mix', r:10};
+  if (op === 'div'){ g.e = DIVDEF[c].e; g.p = DIVDEF[c].p; }
+  if (niv === 'cal'){
+    if (op === 'suma' || op === 'resta'){ g.a = Math.max(2, a-1); g.b = Math.max(2, b-1); g.l = 'sin'; g.z = 'no'; }
+    else if (op === 'mult'){ if (b > 1) g.b = b-1; else g.a = Math.max(2, a-1); g.l = 'sin'; g.z = 'no'; }
+    else { g.a = Math.max(3, a-1); g.b = 1; g.z = 'no'; }
+  } else if (niv === 'ret'){
+    if (op === 'suma' || op === 'resta'){ g.l = 'muchas'; if (op === 'resta') g.z = 'si'; }
+    else if (op === 'mult'){ g.b = Math.min(3, b+1); g.l = 'muchas'; g.z = 'si'; }
+    else { if (c >= 4) g.b = 2; g.z = 'si'; if (g.e === 'exacta') g.e = 'mix'; }
+  }
+  return normalize(g);
+}
+
+const cif = n => n === 1 ? '1 cifra' : n + ' cifras';
+function describir(g){
+  if (g.op === 'suma' || g.op === 'resta'){
+    let t = `${g.a} ${OPS[g.op].signo} ${g.b} cifras · ${LLEVADAS[g.l].toLowerCase()}`;
+    if (g.op === 'resta' && g.z !== 'mix') t += ' · ' + (g.z === 'si' ? 'con ceros en el minuendo' : 'sin ceros en el minuendo');
+    if (g.op === 'suma' && ciclo2(g.c)) t += ' · resultado ≤ 9999';
+    return t;
+  }
+  if (g.op === 'mult'){
+    let t = `${cif(g.a)} × ${cif(g.b)} · ${LLEVADAS[g.l].toLowerCase()}`;
+    if (g.z !== 'mix') t += ' · ' + (g.z === 'si' ? 'con ceros en los factores' : 'sin ceros');
+    if (ciclo2(g.c)) t += ' · producto ≤ 9999';
+    return t;
+  }
+  let t = `Dividendo de ${cif(g.a)} ÷ divisor de ${cif(g.b)} · ${EXACTA[g.e].toLowerCase()}`;
+  if (g.z !== 'mix') t += ' · ' + (g.z === 'si' ? 'con ceros en el cociente' : 'sin ceros en el cociente');
+  t += g.p ? ' · con prueba' : ' · sin prueba';
+  return t;
+}
+const etiqueta = g => `${g.c}.º · ${OPS[g.op].nombre} · ${g.niv === 'per' ? '⚙️ Personalizado' : NIVELES[g.niv]}`;
+
+/* ---------------- Utilidades numéricas ---------------- */
+const digitsOf = n => String(n).split('').map(Number);
+const fromDigits = ds => ds.reduce((s, d) => s*10 + d, 0);
+// Cifras al azar entre lo y hi; la primera nunca es 0 (salvo número de 1 cifra con lo=0, que no usamos)
+function genDs(n, lo = 0, hi = 9){
+  const ds = [];
+  for (let i = 0; i < n; i++){
+    const l = i === 0 ? Math.max(1, lo) : lo;
+    ds.push(R(l, Math.max(l, hi)));
+  }
+  return ds;
+}
+const genN = (n, lo, hi) => fromDigits(genDs(n, lo, hi));
+const ceroInterior = n => digitsOf(n).slice(1).includes(0);
+
+function llevadasSuma(x, y){
+  let c = 0, k = 0;
+  while (x > 0 || y > 0){
+    const s = x % 10 + y % 10 + c;
+    c = s >= 10 ? 1 : 0;
+    x = Math.floor(x / 10); y = Math.floor(y / 10);
+    if (c && (x > 0 || y > 0)) k++;   // la última no se «lleva», se escribe
+  }
+  return k;
+}
+function llevadasResta(x, y){
+  let b = 0, k = 0;
+  while (x > 0 || y > 0){
+    const d = x % 10 - (y % 10 + b);
+    b = d < 0 ? 1 : 0;
+    if (b) k++;
+    x = Math.floor(x / 10); y = Math.floor(y / 10);
+  }
+  return k;
+}
+function llevadasMult(a, b){
+  let k = 0;
+  const bd = digitsOf(b).reverse();
+  const parciales = [];
+  bd.forEach((d, i) => {
+    let c = 0, x = a;
+    while (x > 0){
+      const p = (x % 10) * d + c;
+      c = Math.floor(p / 10);
+      x = Math.floor(x / 10);
+      if (c > 0 && x > 0) k++;
+    }
+    if (d) parciales.push(a * d * 10 ** i);
+  });
+  if (parciales.length > 1){
+    const total = parciales.reduce((s, p) => s + p, 0);
+    const len = String(total).length;
+    let c = 0;
+    for (let col = 0; col < len - 1; col++){
+      let s = c;
+      for (const p of parciales) s += Math.floor(p / 10 ** col) % 10;
+      c = Math.floor(s / 10);
+      if (c > 0) k++;
+    }
+  }
+  return k;
+}
+function cumpleLlevadas(n, modo, umbral){
+  if (modo === 'sin') return n === 0;
+  if (modo === 'con') return n >= 1;
+  if (modo === 'muchas') return n >= umbral;
+  return true;
+}
+const cumpleCeros = (z, tiene) => z === 'si' ? tiene : z === 'no' ? !tiene : true;
+
+// Busca un candidato que cumpla todas las comprobaciones (las primeras pesan más).
+// Si no lo encuentra, devuelve el que más cumpla: nunca se queda sin operación.
+function buscar(gen, checks, intentos = 4000){
+  let mejor = null, mejorP = -1;
+  const total = 2 ** checks.length - 1;
+  for (let i = 0; i < intentos; i++){
+    const c = gen(i);
+    if (!c) continue;
+    let p = 0;
+    checks.forEach((f, k) => { if (f(c)) p += 2 ** (checks.length - 1 - k); });
+    if (p === total) return c;
+    if (p > mejorP){ mejor = c; mejorP = p; }
+  }
+  return mejor;
+}
+
+/* ---------------- Generadores ---------------- */
+function genSuma(g){
+  const A = g.a, B = g.b, c2 = ciclo2(g.c);
+  const umbral = Math.max(1, Math.min(A, B) - 1);
+  return buscar(i => {
+    const sesgo = i % 2 === 0;
+    let x, y;
+    if (g.l === 'sin' && sesgo){
+      x = genN(A, 0, 8);
+      const xd = digitsOf(x).reverse(), yd = [];
+      for (let k = 0; k < B; k++){
+        const max = k < xd.length ? 9 - xd[k] : 9;
+        const lo = k === B - 1 ? 1 : 0;
+        if (max < lo) return null;
+        yd.push(R(lo, max));
+      }
+      y = fromDigits(yd.reverse());
+    } else if (g.l === 'muchas' && sesgo){
+      x = genN(A, 4, 9); y = genN(B, 4, 9);
+    } else { x = genN(A); y = genN(B); }
+    if (c2 && x + y > CAP) return null;
+    return {x, y};
+  }, [p => cumpleLlevadas(llevadasSuma(p.x, p.y), g.l, umbral)]);
+}
+
+function genResta(g){
+  const A = g.a, B = g.b;
+  const umbral = Math.max(1, B - 1);
+  return buscar(i => {
+    const sesgo = i % 2 === 0;
+    let x, y;
+    if (g.l === 'sin' && sesgo){
+      const xs = genDs(A, 0, 9);
+      const xr = xs.slice().reverse(), yd = [];
+      for (let k = 0; k < B; k++){
+        const lo = k === B - 1 ? 1 : 0;
+        if (xr[k] < lo) return null;
+        yd.push(R(lo, xr[k]));
+      }
+      x = fromDigits(xs); y = fromDigits(yd.reverse());
+    } else if (g.l === 'muchas' && sesgo){
+      const xs = genDs(A, 0, 4);
+      const ys = genDs(B, 5, 9);
+      if (A === B){ xs[0] = R(5, 9); ys[0] = R(1, xs[0] - 1); }
+      x = fromDigits(xs); y = fromDigits(ys);
+    } else { x = genN(A); y = genN(B); }
+    if (y >= x) return null;
+    return {x, y};
+  }, [p => cumpleLlevadas(llevadasResta(p.x, p.y), g.l, umbral),
+      p => cumpleCeros(g.z, ceroInterior(p.x))]);
+}
+
+function genMult(g){
+  const A = g.a, B = g.b, c2 = ciclo2(g.c);
+  const umbral = Math.max(2, A);
+  return buscar(i => {
+    const sesgo = i % 2 === 0;
+    let x, y;
+    if (g.l === 'sin' && sesgo){
+      y = B === 1 ? R(2, 4) : fromDigits(genDs(B, 1, 3));
+      const m = Math.max(...digitsOf(y));
+      x = fromDigits(genDs(A, 0, Math.floor(9 / m)));
+    } else if (g.l === 'muchas' && sesgo && !c2){
+      x = genN(A, 3, 9); y = B === 1 ? R(3, 9) : genN(B, 3, 9);
+    } else {
+      y = B === 1 ? R(2, 9) : genN(B);
+      if (c2){
+        const lo = 10 ** (A - 1), hi = Math.min(10 ** A - 1, Math.floor(CAP / y));
+        if (hi < lo) return null;
+        x = R(lo, hi);
+      } else x = genN(A);
+    }
+    if (A === 1 && x < 2) return null;
+    if (c2 && x * y > CAP) return null;
+    return {x, y};
+  }, [p => cumpleLlevadas(llevadasMult(p.x, p.y), g.l, umbral),
+      p => cumpleCeros(g.z, ceroInterior(p.x) || ceroInterior(p.y))]);
+}
+
+function genDiv(g){
+  const A = g.a, B = g.b;
+  const exacta = g.e === 'exacta' ? true : g.e === 'noexacta' ? false : Math.random() < 0.5;
+  const lo = 10 ** (A - 1), hi = 10 ** A - 1;
+  return buscar(() => {
+    const v = B === 1 ? R(2, 9) : R(11, 99);
+    const qlo = Math.max(2, Math.ceil(lo / v)), qhi = Math.floor(hi / v);
+    if (qhi < qlo) return null;
+    const q = R(qlo, qhi);
+    const r = exacta ? 0 : R(1, v - 1);
+    const D = v * q + r;
+    if (D < lo || D > hi) return null;
+    return {D, v, q, r};
+  }, [p => cumpleCeros(g.z, digitsOf(p.q).includes(0))]);
+}
+
+function nuevoProblema(g, usados){
+  let p, clave;
+  for (let t = 0; t < 25; t++){
+    if (g.op === 'div'){ p = genDiv(g) || {D:84, v:4, q:21, r:0}; clave = `${p.D}/${p.v}`; }
+    else {
+      p = (g.op === 'suma' ? genSuma(g) : g.op === 'resta' ? genResta(g) : genMult(g)) || {x:48, y:23};
+      p.ans = g.op === 'suma' ? p.x + p.y : g.op === 'resta' ? p.x - p.y : p.x * p.y;
+      clave = `${p.x}${g.op}${p.y}`;
+    }
+    if (!usados.has(clave)) break;
+  }
+  usados.add(clave);
+  return p;
+}
+
+/* ---------------- Progreso (solo en este dispositivo) ---------------- */
+const KEY = 'repasoOperaciones.v1';
+const INSIGNIAS = [
+  {id:'primera',  ico:'🎉', txt:'Primera ronda completada'},
+  {id:'racha5',   ico:'🔥', txt:'Racha de 5 aciertos'},
+  {id:'racha10',  ico:'☄️', txt:'Racha de 10 aciertos'},
+  {id:'perfecta', ico:'💎', txt:'Ronda perfecta'},
+  {id:'m_suma',   ico:'➕', txt:'3 estrellas en sumas'},
+  {id:'m_resta',  ico:'➖', txt:'3 estrellas en restas'},
+  {id:'m_mult',   ico:'✖️', txt:'3 estrellas en multiplicaciones'},
+  {id:'m_div',    ico:'➗', txt:'3 estrellas en divisiones'},
+  {id:'prueba10', ico:'🔍', txt:'Detective de la prueba: 10 pruebas bien hechas'},
+  {id:'cien',     ico:'💯', txt:'100 operaciones resueltas'}
+];
+function cargar(){
+  const base = {puntos:0, ops:0, aciertos:0, mejorRacha:0, pruebasOk:0, ins:{}};
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+    for (const k of ['puntos','ops','aciertos','mejorRacha','pruebasOk']){
+      const n = Number(s[k]);
+      base[k] = Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+    }
+    if (s.ins && typeof s.ins === 'object') for (const i of INSIGNIAS) if (s.ins[i.id]) base.ins[i.id] = s.ins[i.id];
+    return base;
+  } catch (e){ return base; }
+}
+let S = cargar();
+function guardar(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e){} }
+function pintarCabecera(){
+  $('#hPuntos').textContent = S.puntos;
+  $('#hIns').textContent = INSIGNIAS.filter(i => S.ins[i.id]).length;
+}
+let toastT = null;
+function toast(html){
+  const old = document.querySelector('.toast'); if (old) old.remove();
+  const d = document.createElement('div'); d.className = 'toast'; d.innerHTML = html;
+  document.body.appendChild(d);
+  clearTimeout(toastT); toastT = setTimeout(() => d.remove(), 2600);
+}
+function otorgar(id){
+  if (S.ins[id]) return;
+  S.ins[id] = Date.now();
+  const ins = INSIGNIAS.find(i => i.id === id);
+  if (G) G.nuevas.push(id);
+  toast(`${ins.ico} ¡Nueva insignia! <b>${esc(ins.txt)}</b>`);
+  guardar(); pintarCabecera();
+}
+
+/* ---------------- Estado ---------------- */
+let cfg = preset(4, 'suma', 'cur');
+let modoAlumno = false;
+let G = null;            // partida en curso
+let pantalla = 'panel';  // panel | juego | fin
+let avanceT = null;
+
+function leerHash(){
+  const h = location.hash.slice(1);
+  if (!h) return null;
+  const p = new URLSearchParams(h);
+  if (!p.has('c') || !p.has('o')) return null;
+  return {
+    cfg: normalize({c:p.get('c'), op:p.get('o'), niv:p.get('n'), a:p.get('a'), b:p.get('b'),
+                    l:p.get('l'), e:p.get('e'), p:p.get('p'), z:p.get('z'), r:p.get('r')}),
+    alumno: p.get('m') === 'a'
+  };
+}
+function hashDe(g){
+  return new URLSearchParams({c:g.c, o:g.op, n:g.niv, a:g.a, b:g.b, l:g.l, e:g.e, p:g.p ? 1 : 0, z:g.z, r:g.r, m:'a'}).toString();
+}
+
+/* ---------------- Panel del docente ---------------- */
+function selectHTML(id, etiquetaTxt, opciones, valor){
+  return `<label>${etiquetaTxt}<select data-aj="${id}">${
+    opciones.map(([v, t]) => `<option value="${v}"${String(v) === String(valor) ? ' selected' : ''}>${esc(t)}</option>`).join('')
+  }</select></label>`;
+}
+const rango = ([lo, hi], f = cif) => Array.from({length: hi - lo + 1}, (_, i) => [lo + i, f(lo + i)]);
+
+function panel(){
+  pantalla = 'panel'; G = null; clearTimeout(avanceT);
+  $('#chip').classList.add('oculto');
+  const g = cfg, L = limites(g.c, g.op);
+  let aj = '';
+  if (g.op === 'suma' || g.op === 'resta'){
+    const lb = g.op === 'resta' ? [L.b[0], g.a] : L.b;
+    aj += selectHTML('a', g.op === 'suma' ? 'Cifras del 1.er sumando' : 'Cifras del minuendo', rango(L.a), g.a);
+    aj += selectHTML('b', g.op === 'suma' ? 'Cifras del 2.º sumando' : 'Cifras del sustraendo', rango(lb), g.b);
+    aj += selectHTML('l', 'Llevadas', Object.entries(LLEVADAS), g.l);
+    if (g.op === 'resta') aj += selectHTML('z', 'Ceros en el minuendo (p. ej. 4005)', Object.entries(CEROS), g.z);
+  } else if (g.op === 'mult'){
+    const la = ciclo2(g.c) ? [L.a[0], Math.min(L.a[1], 5 - g.b)] : L.a;
+    const lb = ciclo2(g.c) ? [L.b[0], Math.min(L.b[1], 5 - g.a)] : L.b;
+    aj += selectHTML('a', 'Cifras del 1.er factor', rango(la), g.a);
+    aj += selectHTML('b', 'Cifras del 2.º factor', rango(lb), g.b);
+    aj += selectHTML('l', 'Llevadas', Object.entries(LLEVADAS), g.l);
+    aj += selectHTML('z', 'Ceros en los factores (p. ej. 305)', Object.entries(CEROS), g.z);
+  } else {
+    aj += selectHTML('a', 'Cifras del dividendo', rango(L.a), g.a);
+    aj += selectHTML('b', 'Cifras del divisor', rango(L.b), g.b);
+    aj += selectHTML('e', 'Tipo de división', Object.entries(EXACTA), g.e);
+    aj += selectHTML('z', 'Ceros en el cociente', Object.entries(CEROS), g.z);
+    aj += `<label class="check"><input type="checkbox" data-aj="p"${g.p ? ' checked' : ''}> Hacer la prueba (divisor × cociente + resto = dividendo)</label>`;
+  }
+  aj += selectHTML('r', 'Operaciones por ronda', [[5,'5'],[10,'10'],[15,'15'],[20,'20']], g.r);
+
+  app.innerHTML = `
+  <div class="panel">
+    <div class="card">
+      <h2>1. Curso</h2>
+      <div class="opts">${[3,4,5,6].map(c => `<button class="opt" data-curso="${c}" aria-pressed="${g.c === c}">${c}.º</button>`).join('')}</div>
+    </div>
+    <div class="card">
+      <h2>2. Operación</h2>
+      <div class="opts">${Object.entries(OPS).map(([k, o]) => `<button class="opt" data-op="${k}" aria-pressed="${g.op === k}"><span class="sg">${o.signo}</span>${o.nombre}</button>`).join('')}</div>
+    </div>
+    <div class="card">
+      <h2>3. Nivel <small>· «Curso» es la propuesta para ${g.c}.º; puedes ajustarlo abajo</small></h2>
+      <div class="opts">${Object.entries(NIVELES).map(([k, t]) => `<button class="opt" data-niv="${k}" aria-pressed="${g.niv === k}">${t}</button>`).join('')}
+        ${g.niv === 'per' ? '<span class="opt" aria-pressed="true">⚙️ Personalizado</span>' : ''}</div>
+      <div class="resumen">${esc(describir(g))}</div>
+    </div>
+    <div class="card">
+      <h2>4. Ajustes <small>· opcional</small></h2>
+      <div class="ajustes">${aj}</div>
+    </div>
+    <div class="card">
+      <div class="acciones">
+        <button class="big b-gold" data-act="probar">▶ Probar ahora</button>
+        <button class="big b-navy" data-act="enlace">🔗 Generar enlace para la clase</button>
+      </div>
+      <div class="enlace" id="enlace">
+        <input id="enlaceTxt" readonly aria-label="Enlace para la clase">
+        <button class="big b-light" data-act="copiar">📋 Copiar</button>
+        <button class="big b-light" data-act="abrir">↗ Abrir</button>
+        <div class="aviso oculto" id="avisoLocal">Ojo: ahora mismo la web está en tu ordenador, así que este enlace solo funciona aquí. Cuando esté publicada, el enlace servirá para toda la clase.</div>
+      </div>
+    </div>
+    <div class="card crit">
+      ${CRITERIOS[g.c]}<br>
+      Fuente: Orden de 30 de mayo de 2023 (Andalucía), Anexo II, Matemáticas, publicada en el <a href="https://www.juntadeandalucia.es/eboja/2023/104/BOJA23-104-00208-9731-01_00284747.pdf" target="_blank" rel="noopener">BOJA n.º 104, de 2 de junio de 2023</a>.
+      La Orden no fija el número de cifras: los valores por defecto son una propuesta didáctica dentro de sus límites.
+    </div>
+  </div>`;
+}
+
+function enlaceClase(){
+  const base = location.href.split('#')[0];
+  return base + '#' + hashDe(cfg);
+}
+
+app.addEventListener('click', ev => {
+  const t = ev.target.closest('button');
+  if (!t) return;
+  if (pantalla === 'panel'){
+    if (t.dataset.curso){ cfg = preset(+t.dataset.curso, cfg.op, cfg.niv === 'per' ? 'cur' : cfg.niv); return panel(); }
+    if (t.dataset.op){ cfg = preset(cfg.c, t.dataset.op, cfg.niv === 'per' ? 'cur' : cfg.niv); return panel(); }
+    if (t.dataset.niv){ const r = cfg.r; cfg = preset(cfg.c, cfg.op, t.dataset.niv); cfg.r = r; return panel(); }
+    const act = t.dataset.act;
+    if (act === 'probar') return empezar();
+    if (act === 'enlace'){
+      $('#enlaceTxt').value = enlaceClase();
+      $('#enlace').classList.add('on');
+      $('#avisoLocal').classList.toggle('oculto', location.protocol !== 'file:');
+      $('#enlaceTxt').select();
+      return;
+    }
+    if (act === 'copiar'){
+      const txt = $('#enlaceTxt').value;
+      const ok = () => toast('📋 Enlace copiado');
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(ok, () => { $('#enlaceTxt').select(); document.execCommand('copy'); ok(); });
+      else { $('#enlaceTxt').select(); document.execCommand('copy'); ok(); }
+      return;
+    }
+    if (act === 'abrir'){ window.open($('#enlaceTxt').value, '_blank', 'noopener'); return; }
+  }
+  if (pantalla === 'juego'){
+    if (t.dataset.k !== undefined) return tecla(t.dataset.k);
+    if (t.dataset.f){ if (G.fase === 'resp'){ G.activo = t.dataset.f; pintarJuego(); } return; }
+  }
+  if (pantalla === 'fin'){
+    if (t.dataset.act === 'otra') return empezar();
+    if (t.dataset.act === 'panel') return panel();
+  }
+  if (t.dataset.act === 'salir') return panel();
+});
+
+app.addEventListener('change', ev => {
+  const el = ev.target;
+  if (pantalla !== 'panel' || !el.dataset.aj) return;
+  const k = el.dataset.aj;
+  const nuevo = Object.assign({}, cfg, {[k]: k === 'p' ? el.checked : el.value});
+  if (k !== 'r') nuevo.niv = 'per';
+  cfg = normalize(nuevo);
+  panel();
+});
+
+/* ---------------- Juego ---------------- */
+function camposDe(g){ return g.op === 'div' ? (g.p ? ['q','r','pp','pt'] : ['q','r']) : ['res']; }
+
+function empezar(){
+  clearTimeout(avanceT);
+  G = {cfg: Object.assign({}, cfg), i:0, aciertos:0, puntos:0, racha:0, mejorRacha:0, usados:new Set(), nuevas:[], prob:null};
+  pantalla = 'juego';
+  const chip = $('#chip'); chip.textContent = etiqueta(cfg); chip.classList.remove('oculto');
+  siguiente();
+}
+function siguiente(){
+  clearTimeout(avanceT);
+  if (G.i >= G.cfg.r) return fin();
+  G.prob = nuevoProblema(G.cfg, G.usados);
+  G.campos = camposDe(G.cfg);
+  G.val = Object.fromEntries(G.campos.map(c => [c, '']));
+  G.activo = G.campos[0];
+  G.fase = 'resp';
+  G.res = null;
+  G.msg = '';
+  pintarJuego();
+}
+
+const celdas = (str, w, cls = '') => {
+  const s = String(str);
+  const pad = Math.max(0, w - s.length);
+  return '<span class="cell"></span>'.repeat(pad) + s.split('').map(ch => `<span class="cell ${cls}">${esc(ch)}</span>`).join('');
+};
+function cajaHTML(campo, ancho, extra = ''){
+  const v = G.val[campo];
+  let cls = 'box';
+  if (G.fase === 'resp' && G.activo === campo) cls += ' act';
+  if (G.fase === 'fb' && G.res && G.res.estado[campo]) cls += ' fin ' + G.res.estado[campo];
+  return `<button class="${cls} ${extra}" data-f="${campo}" aria-label="${esc(NOMBRE_CAMPO[campo])}">${celdas(v, ancho)}</button>`;
+}
+const NOMBRE_CAMPO = {res:'Resultado', q:'Cociente', r:'Resto', pp:'Prueba: producto', pt:'Prueba: total'};
+
+function tableroVertical(){
+  const p = G.prob, g = G.cfg;
+  const W = Math.max(String(p.x).length, String(p.y).length, String(p.ans).length) + 1;
+  let h = `<div class="op" role="group" aria-label="${p.x} ${OPS[g.op].signo} ${p.y}">`;
+  h += `<div class="vrow">${celdas(p.x, W)}</div>`;
+  h += `<div class="vrow"><span class="cell sign">${OPS[g.op].signo}</span>${celdas(p.y, W - 1)}</div>`;
+  h += `<div class="hline"></div>`;
+  h += `<div class="vrow">${cajaHTML('res', W)}</div>`;
+  if (G.fase === 'fb' && G.res && !G.res.ok) h += `<div class="vrow solrow pop">${celdas(p.ans, W)}</div>`;
+  return h + '</div>';
+}
+
+function tableroDivision(){
+  const p = G.prob, g = G.cfg;
+  const wq = Math.max(String(p.D).length - String(p.v).length + 1, 2) + 1;
+  const wr = String(p.v).length + 1;
+  const fb = G.fase === 'fb' && G.res && !G.res.ok;
+  let h = `<div class="op${g.p ? ' compacta' : ''}" role="group" aria-label="${p.D} entre ${p.v}">
+    <div class="dgrid">
+      <div class="dd">${celdas(p.D, String(p.D).length)}</div>
+      <div class="dv">${celdas(p.v, String(p.v).length)}</div>
+      <div class="dr">${fb && G.res.estado.r === 'mal' ? `<span class="solrow pop" style="margin-right:.25em">${p.r}</span>` : ''}<div>${cajaHTML('r', wr)}<div class="etq">resto</div></div></div>
+      <div class="dq solh"><div>${cajaHTML('q', wq)}<div class="etq">cociente</div></div>${fb && G.res.estado.q === 'mal' ? `<span class="solrow pop">${p.q}</span>` : ''}</div>
+    </div></div>`;
+  if (g.p){
+    const qs = G.val.q === '' ? '?' : G.val.q;
+    const rs = G.val.r === '' ? '?' : G.val.r;
+    const pps = G.val.pp === '' ? '?' : G.val.pp;
+    const wp = String(p.v * Math.max(p.q, 1) + p.v).length + 2;
+    h += `<div class="prueba">
+      <div class="t">🔍 Prueba de la división</div>
+      <div class="l"><span>${p.v}</span><span>×</span><span class="${G.val.q === '' ? 'ph' : ''}">${esc(qs)}</span><span>=</span>${cajaHTML('pp', wp)}</div>
+      <div class="l"><span class="${G.val.pp === '' ? 'ph' : ''}">${esc(pps)}</span><span>+</span><span class="${G.val.r === '' ? 'ph' : ''}">${esc(rs)}</span><span>=</span>${cajaHTML('pt', wp)}</div>
+      ${G.fase === 'fb' ? `<div class="l solrow pop" style="font-size:.8em">${p.v} × ${p.q} + ${p.r} = ${p.D}</div>` : ''}
+    </div>`;
+  }
+  return h;
+}
+
+function pintarJuego(){
+  const g = G.cfg;
+  const pct = Math.round(100 * G.i / g.r);
+  const esDiv = g.op === 'div';
+  const enFb = G.fase === 'fb';
+  const teclas = ['7','8','9','4','5','6','1','2','3','bk','0','ok'];
+  app.innerHTML = `
+  <div class="juego">
+    <div class="estado">
+      <span class="pill">${Math.min(G.i + 1, g.r)} / ${g.r}</span>
+      <div class="barra" aria-hidden="true"><i style="width:${pct}%"></i></div>
+      <span class="pill">✅ ${G.aciertos}</span>
+      <span class="pill fuego ${G.racha >= 3 ? 'on' : ''}">🔥 ${G.racha}</span>
+      <span class="pill">⭐ ${G.puntos}</span>
+      ${modoAlumno ? '' : '<button class="hbtn" data-act="salir" style="background:var(--navy)">✕ Salir</button>'}
+    </div>
+    <div class="tablero ${G.anim || ''}">
+      ${esDiv ? tableroDivision() : tableroVertical()}
+      <div class="msg ${G.res ? (G.res.ok ? 'ok' : 'mal') : ''}" aria-live="polite">${G.msg}</div>
+    </div>
+    <div class="teclado">
+      ${teclas.map(k => {
+        const txt = k === 'bk' ? '⌫' : k === 'ok' ? '✔' : k;
+        const cls = k === 'bk' ? 'bk' : k === 'ok' ? 'ok' : '';
+        return `<button class="tecla ${cls}" data-k="${k}" ${enFb ? 'disabled' : ''} aria-label="${k === 'bk' ? 'Borrar' : k === 'ok' ? 'Comprobar' : k}">${txt}</button>`;
+      }).join('')}
+      ${G.campos.length > 1 && !enFb ? `<button class="tecla sig" data-k="tab">Siguiente casilla ➜</button>` : ''}
+      ${enFb ? `<button class="tecla next" data-k="next">${G.i + 1 >= g.r ? 'Ver resultados 🏁' : 'Siguiente operación ▶'}</button>` : ''}
+    </div>
+  </div>`;
+  G.anim = '';
+}
+
+function tecla(k){
+  if (G.fase === 'fb'){
+    // Evita saltarse la corrección con dos pulsaciones seguidas
+    if ((k === 'next' || k === 'ok') && Date.now() - G.fbDesde > 600){ G.i++; siguiente(); }
+    return;
+  }
+  const c = G.activo;
+  if (/^\d$/.test(k)){
+    if (G.val[c].length >= 9) return;
+    G.val[c] = (G.val[c] === '0' ? '' : G.val[c]) + k;
+  } else if (k === 'bk'){
+    G.val[c] = G.val[c].slice(0, -1);
+  } else if (k === 'tab'){
+    G.activo = G.campos[(G.campos.indexOf(c) + 1) % G.campos.length];
+  } else if (k === 'prev'){
+    G.activo = G.campos[(G.campos.indexOf(c) - 1 + G.campos.length) % G.campos.length];
+  } else if (k === 'ok'){
+    return comprobar();
+  }
+  pintarJuego();
+}
+
+function comprobar(){
+  const p = G.prob, g = G.cfg;
+  const vacio = G.campos.find(c => G.val[c] === '');
+  if (vacio){
+    G.activo = vacio;
+    G.msg = vacio === 'res' ? 'Escribe el resultado.' : vacio === 'q' ? 'Escribe el cociente.' : vacio === 'r' ? 'Escribe el resto (si no sobra nada, pon 0).' : 'Completa la prueba.';
+    G.anim = 'shake';
+    return pintarJuego();
+  }
+  const estado = {};
+  let ok, pruebaOk = false, extra = '';
+  if (g.op !== 'div'){
+    ok = +G.val.res === p.ans;
+    estado.res = ok ? 'ok' : 'mal';
+  } else {
+    const qs = +G.val.q, rs = +G.val.r;
+    const qOk = qs === p.q, rOk = rs === p.r;
+    ok = qOk && rOk;
+    estado.q = qOk ? 'ok' : 'mal';
+    estado.r = rOk ? 'ok' : 'mal';
+    if (!ok && rs >= p.v) extra = `<small>Recuerda: el resto siempre es menor que el divisor (${p.v}).</small>`;
+    if (g.p){
+      const ppOk = +G.val.pp === p.v * qs;
+      const ptOk = +G.val.pt === p.v * qs + rs;
+      estado.pp = ppOk ? 'ok' : 'mal';
+      estado.pt = ptOk ? 'ok' : 'mal';
+      // Los +5 solo cuentan si la prueba está bien hecha y el resto es válido
+      pruebaOk = ppOk && ptOk && rs < p.v && qs > 0;
+      if (ppOk && ptOk){
+        extra += +G.val.pt !== p.D
+          ? `<small>🔍 Tu prueba da ${esc(G.val.pt)} y no ${p.D}: así se descubre que hay un error.</small>`
+          : rs >= p.v
+            ? `<small>🔍 La prueba cuadra, pero el resto (${rs}) no puede ser igual o mayor que el divisor (${p.v}): ¡aún cabe otra vez en el cociente!</small>`
+            : `<small>🔍 Tu prueba da ${p.D}, igual que el dividendo: ¡la división está bien!</small>`;
+      } else {
+        extra += `<small>🔍 En la prueba: ${p.v} × ${qs} = ${p.v * qs}, y ${p.v * qs} + ${rs} = ${p.v * qs + rs}.</small>`;
+      }
+    } else if (!ok){
+      extra += `<small>🔍 Compruébalo: ${p.v} × ${p.q} + ${p.r} = ${p.D}</small>`;
+    }
+  }
+  let pts = 0;
+  S.ops++;
+  if (ok){
+    G.aciertos++; G.racha++; S.aciertos++;
+    G.mejorRacha = Math.max(G.mejorRacha, G.racha);
+    S.mejorRacha = Math.max(S.mejorRacha, G.racha);
+    pts = 10 + (G.racha >= 3 ? Math.min(10, (G.racha - 2) * 2) : 0);
+  } else {
+    G.racha = 0;
+  }
+  if (pruebaOk){ pts += 5; S.pruebasOk++; }
+  G.puntos += pts; S.puntos += pts;
+  guardar(); pintarCabecera();
+  if (G.racha >= 5) otorgar('racha5');
+  if (G.racha >= 10) otorgar('racha10');
+  if (S.pruebasOk >= 10) otorgar('prueba10');
+  if (S.ops >= 100) otorgar('cien');
+
+  const FRASES_OK = ['¡Correcto!', '¡Genial!', '¡Muy bien!', '¡Perfecto!', '¡Así se hace!'];
+  let sol;
+  if (g.op === 'div') sol = `Cociente ${p.q} y resto ${p.r}.`;
+  else sol = `${p.x} ${OPS[g.op].signo} ${p.y} = ${p.ans}`;
+  G.msg = ok
+    ? `${FRASES_OK[R(0, FRASES_OK.length - 1)]} +${pts} ⭐${G.racha >= 3 ? ` · 🔥 racha de ${G.racha}` : ''}${extra}`
+    : `Casi. La solución es: <b>${esc(sol)}</b>${pruebaOk ? ' (+5 ⭐ por la prueba)' : ''}${extra}`;
+  G.res = {ok, estado};
+  G.fase = 'fb';
+  G.fbDesde = Date.now();
+  G.anim = ok ? 'pop' : 'shake';
+  pintarJuego();
+  if (ok) avanceT = setTimeout(() => { if (pantalla === 'juego' && G.fase === 'fb'){ G.i++; siguiente(); } }, g.op === 'div' && g.p ? 2600 : 1300);
+}
+
+let finDesde = 0;
+function fin(){
+  pantalla = 'fin';
+  finDesde = Date.now();
+  const g = G.cfg;
+  const pct = G.aciertos / g.r;
+  const est = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.4 ? 1 : 0;
+  otorgar('primera');
+  if (G.aciertos === g.r) otorgar('perfecta');
+  if (est === 3) otorgar('m_' + g.op);
+  const frase = est === 3 ? '¡Ronda de campeonato!' : est === 2 ? '¡Muy buena ronda!' : est === 1 ? '¡Vas mejorando! Otra más y lo bordas.' : 'Cada error enseña algo. ¡Vamos a por otra!';
+  app.innerHTML = `
+  <div class="card fin-c">
+    <div class="estrellas" aria-label="${est} estrellas de 3">${[1,2,3].map(n => `<span class="${n <= est ? '' : 'off'}">⭐</span>`).join('')}</div>
+    <h2 style="margin:0;font-size:1.5em">${frase}</h2>
+    <div class="stats">
+      <div class="stat">Aciertos<b>${G.aciertos} / ${g.r}</b></div>
+      <div class="stat">Puntos<b>⭐ ${G.puntos}</b></div>
+      <div class="stat">Mejor racha<b>🔥 ${G.mejorRacha}</b></div>
+    </div>
+    ${G.nuevas.length ? `<div><b>Insignias nuevas</b><div class="ins-lista" style="margin-top:.4em">${G.nuevas.map(id => { const i = INSIGNIAS.find(x => x.id === id); return `<span class="ins nueva">${i.ico} ${esc(i.txt)}</span>`; }).join('')}</div></div>` : ''}
+    <div class="acciones" style="justify-content:center">
+      <button class="big b-gold" data-act="otra">🔁 Otra ronda</button>
+      ${modoAlumno ? '' : '<button class="big b-light" data-act="panel">⚙️ Cambiar configuración</button>'}
+    </div>
+  </div>`;
+}
+
+/* ---------------- Teclado físico ---------------- */
+document.addEventListener('keydown', ev => {
+  if (document.querySelector('.modal')){ if (ev.key === 'Escape') document.querySelector('.modal').remove(); return; }
+  if (ev.repeat) return;
+  if (pantalla === 'fin' && ev.key === 'Enter'){ ev.preventDefault(); if (Date.now() - finDesde > 1200) empezar(); return; }
+  if (pantalla !== 'juego' || !G) return;
+  if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  const k = ev.key;
+  if (/^\d$/.test(k)) tecla(k);
+  else if (k === 'Backspace' || k === 'Delete') tecla('bk');
+  else if (k === 'Enter') tecla(G.fase === 'fb' ? 'next' : 'ok');
+  else if (k === 'Tab' || k === 'ArrowRight' || k === 'ArrowDown'){ if (G.fase === 'resp') tecla(ev.shiftKey && k === 'Tab' ? 'prev' : 'tab'); }
+  else if (k === 'ArrowLeft' || k === 'ArrowUp'){ if (G.fase === 'resp') tecla('prev'); }
+  else return;
+  ev.preventDefault();
+});
+
+/* ---------------- Cabecera: insignias y pantalla completa ---------------- */
+$('#btnPuntos').addEventListener('click', () => {
+  const m = document.createElement('div');
+  m.className = 'modal';
+  m.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-label="Mis insignias">
+    <h2>🏅 Mis insignias <small>· guardadas solo en este dispositivo</small></h2>
+    <div class="stats" style="justify-content:flex-start;margin-bottom:.8em">
+      <div class="stat">Puntos<b>⭐ ${S.puntos}</b></div>
+      <div class="stat">Operaciones<b>${S.ops}</b></div>
+      <div class="stat">Aciertos<b>${S.aciertos}</b></div>
+      <div class="stat">Mejor racha<b>🔥 ${S.mejorRacha}</b></div>
+    </div>
+    <div class="ins-lista" style="justify-content:flex-start">${INSIGNIAS.map(i => `<span class="ins ${S.ins[i.id] ? '' : 'no'}">${i.ico} ${esc(i.txt)}</span>`).join('')}</div>
+    <div class="acciones" style="margin-top:1em">
+      <button class="big b-navy" data-m="cerrar">Cerrar</button>
+      <button class="big b-light" data-m="borrar" style="font-size:.8em">Borrar mi progreso</button>
+    </div></div>`;
+  m.addEventListener('click', ev => {
+    const b = ev.target.closest('button');
+    if (ev.target === m || (b && b.dataset.m === 'cerrar')) return m.remove();
+    if (b && b.dataset.m === 'borrar' && confirm('¿Borrar todos los puntos e insignias de este dispositivo?')){
+      S = {puntos:0, ops:0, aciertos:0, mejorRacha:0, pruebasOk:0, ins:{}};
+      guardar(); pintarCabecera(); m.remove();
+    }
+  });
+  document.body.appendChild(m);
+});
+$('#btnFull').addEventListener('click', () => {
+  const d = document.documentElement;
+  if (!document.fullscreenElement){ (d.requestFullscreen || d.webkitRequestFullscreen || (() => {})).call(d); }
+  else (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+});
+
+/* ---------------- Inicio ---------------- */
+function iniciar(){
+  const h = leerHash();
+  if (h){ cfg = h.cfg; modoAlumno = h.alumno; }
+  else modoAlumno = false;
+  pintarCabecera();
+  if (modoAlumno) empezar(); else panel();
+}
+window.addEventListener('hashchange', iniciar);
+iniciar();
+</script>
+</body>
+</html>
