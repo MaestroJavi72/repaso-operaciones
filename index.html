@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Repaso de operaciones · 3.º a 6.º de Primaria</title>
+<title>Bichicuentas · Repaso de operaciones de 3.º a 6.º de Primaria</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -135,14 +135,63 @@ main{padding:1em;max-width:1400px;margin:0 auto}
 .toast{position:fixed;left:50%;bottom:1.2em;transform:translateX(-50%);background:var(--navy);color:#fff;padding:.6em 1.2em;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:30;font-weight:500;animation:pop .45s ease}
 .toast b{color:var(--gold)}
 .oculto{display:none!important}
+
+/* ---------- Aspecto de aparato explorador ---------- */
+body{background:var(--navy) radial-gradient(rgba(255,255,255,.07) 1.5px, transparent 1.6px) 0 0/22px 22px;min-height:100%}
+header{background:transparent}
+header h1 small{font-size:.5em;font-weight:500;color:#AEB6D3;margin-left:.4em;letter-spacing:.02em}
+@media (max-width:900px){header h1 small{display:none}}
+@media (max-width:560px){.luces,.hbtn .txt{display:none!important} header{flex-wrap:wrap;gap:.4em;padding:.4em .6em} header .chip{max-width:100%} main{margin:.15em .45em .6em}}
+.luces{display:inline-grid;grid-template-columns:repeat(2,1fr);gap:2px}
+.luces i{font-style:normal;width:1em;height:1em;line-height:1em;font-size:.62em;font-weight:700;text-align:center;border-radius:4px;background:var(--gold);color:var(--navy)}
+main{background:var(--cream) radial-gradient(rgba(27,36,64,.045) 1px, transparent 1.2px) 0 0/14px 14px;border-radius:26px;margin:.15em .7em .7em;padding:.8em;
+  box-shadow:0 0 0 5px var(--gold),0 0 0 10px #0E1427,0 12px 30px rgba(0,0,0,.35);min-height:calc(100vh - 4.4em)}
+@media (min-width:1440px){main{margin:.15em auto .7em}}
+.tecla{border-radius:999px}
+/* Bichis */
+.bichi{display:block;margin:0 auto}
+.bichi svg{display:block;width:100%;height:auto}
+.fin-c{gap:.55em;padding:1em 1.2em}
+.fin-c .estrellas{font-size:clamp(40px,7vw,96px)}
+.fin-c .ins-lista{gap:.4em}
+.fin-c .ins{font-size:.75em;padding:.25em .65em}
+.fin-c .stat{padding:.35em .9em}
+.fin-top{display:flex;align-items:center;justify-content:center;gap:1em;flex-wrap:wrap}
+.nuevo-bichi{display:flex;align-items:center;gap:.6em;background:var(--navy);color:#fff;border-radius:20px;padding:.4em .9em .4em .4em;box-shadow:0 0 0 3px var(--gold);animation:pop .6s ease}
+.nuevo-bichi .bichi{width:clamp(84px,11vw,140px)}
+.nuevo-bichi small{display:block;color:var(--gold);font-size:.75em;text-transform:uppercase;letter-spacing:.08em}
+.nuevo-bichi b{font-size:1.2em}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.2em,1fr));gap:.6em;margin:.4em 0 1em}
+.ficha{background:var(--cream);border-radius:14px;padding:.4em .4em .5em;text-align:center;font-size:.8em;line-height:1.2}
+.ficha .n{display:block;color:var(--muted);font-size:.8em}
+.ficha.no{color:var(--muted)}
+.ficha.no b{font-weight:500}
+
+/* ---------- Ranking compartido ---------- */
+.rk-box{background:var(--cream);border-radius:18px;padding:.8em 1em;display:grid;gap:.5em;justify-items:center;max-width:34em}
+.rk-box .apodo{font-size:1.35em;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:.4em;flex-wrap:wrap;justify-content:center}
+.rk-box small,.rk-nota{color:var(--muted);font-size:.8em}
+.apodo-form{display:flex;gap:.5em;flex-wrap:wrap;justify-content:center}
+.apodo-form input{font:inherit;font-size:1.2em;padding:.35em .6em;border-radius:12px;border:2px solid #D9DCE6;width:9em;color:var(--navy)}
+.dado{background:#fff;border-radius:12px;padding:.1em .45em;font-size:.9em;box-shadow:0 2px 0 #D7D3C5}
+.rk-filtros{display:flex;flex-wrap:wrap;gap:.6em;align-items:end}
+.rk-filtros label{display:flex;flex-direction:column;font-size:.8em;color:var(--muted);gap:.2em}
+.rk-filtros select{font-size:1.1em;padding:.3em .5em;border-radius:10px;border:2px solid #D9DCE6;background:#fff;color:var(--navy)}
+.rk-tabla{width:100%;border-collapse:collapse;margin-top:.6em}
+.rk-tabla th{text-align:left;font-size:.8em;color:var(--muted);font-weight:500;padding:.3em .5em}
+.rk-tabla td{padding:.45em .5em;border-top:1px solid #EEE9DC}
+.rk-tabla tr.yo td{background:var(--gold2);font-weight:600}
+.rk-tabla .pos{font-weight:700;width:2.5em;text-align:center}
 </style>
 </head>
 <body>
 <header>
-  <h1>Repaso de <span>operaciones</span></h1>
+  <span class="luces" aria-hidden="true"><i>+</i><i>−</i><i>×</i><i>÷</i></span>
+  <h1>Bichi<span>cuentas</span> <small>Repaso de operaciones</small></h1>
   <span class="chip oculto" id="chip"></span>
   <span class="sp"></span>
-  <button class="hbtn" id="btnPuntos" title="Mis insignias y puntos">⭐ <b id="hPuntos">0</b> · 🏅 <b id="hIns">0</b></button>
+  <button class="hbtn" id="btnRanking" title="Ranking de todos los colegios" aria-label="Ranking">🏆 <span class="txt">Ranking</span></button>
+  <button class="hbtn" id="btnPuntos" title="Mis bichis, insignias y puntos">⭐ <b id="hPuntos">0</b> · 🏅 <b id="hIns">0</b> · 🐾 <b id="hBichis">0</b></button>
   <button class="hbtn" id="btnFull" title="Pantalla completa">⛶</button>
 </header>
 <main id="app"></main>
@@ -150,9 +199,11 @@ main{padding:1em;max-width:1400px;margin:0 auto}
 <script>
 'use strict';
 /* =========================================================
-   Repaso de operaciones · 3.º a 6.º de Primaria (Andalucía)
-   Un único archivo, sin servidor. El progreso se guarda solo
-   en este dispositivo (localStorage). No se envía nada.
+   Bichicuentas · Repaso de operaciones de 3.º a 6.º de Primaria (Andalucía)
+   Un único archivo, sin servidor. Puntos, insignias y bichis se guardan solo
+   en este dispositivo (localStorage). Lo único que sale de aquí es,
+   si el alumno lo pulsa, su puntuación con su apodo para el
+   ranking compartido (Formulario + Hoja publicada de Google).
    ========================================================= */
 
 const $ = s => document.querySelector(s);
@@ -215,13 +266,14 @@ function normalize(x){
     e: pick(x.e, EXACTA, 'mix'),
     p: x.p === true || x.p === '1' || x.p === 1,
     z: pick(x.z, CEROS, 'mix'),
-    r: [5,10,15,20].includes(+x.r) ? +x.r : 10
+    r: [5,10,15,20].includes(+x.r) ? +x.r : 10,
+    rk: !(x.rk === false || x.rk === '0' || x.rk === 0)   // ranking compartido: activado salvo que el docente lo quite
   };
 }
 
 function preset(c, op, niv){
   const [a, b] = DEF[op][c];
-  const g = {c, op, niv, a, b, l: op === 'mult' ? 'mix' : 'con', e:'mix', p:false, z:'mix', r:10};
+  const g = {c, op, niv, a, b, l: op === 'mult' ? 'mix' : 'con', e:'mix', p:false, z:'mix', r:10, rk:true};
   if (op === 'div'){ g.e = DIVDEF[c].e; g.p = DIVDEF[c].p; }
   if (niv === 'cal'){
     if (op === 'suma' || op === 'resta'){ g.a = Math.max(2, a-1); g.b = Math.max(2, b-1); g.l = 'sin'; g.z = 'no'; }
@@ -466,8 +518,66 @@ const INSIGNIAS = [
   {id:'prueba10', ico:'🔍', txt:'Detective de la prueba: 10 pruebas bien hechas'},
   {id:'cien',     ico:'💯', txt:'100 operaciones resueltas'}
 ];
+/* ---------------- Bichis: criaturas originales hechas con los signos de cada operación ----------------
+   Una ronda de 10 o más operaciones con 2-3 estrellas consigue el siguiente bichi de esa operación.
+   El último de cada familia solo se consigue con una ronda perfecta. */
+const BICHIS = [
+  {id:'suma1',  op:'suma',  nombre:'Sumí',          pista:'Una ronda de 10 sumas o más con 2 o 3 estrellas'},
+  {id:'suma2',  op:'suma',  nombre:'Masín',         pista:'Otra ronda de 10 sumas o más con 2 o 3 estrellas'},
+  {id:'suma3',  op:'suma',  nombre:'Totalón',       pista:'Una ronda perfecta de 10 sumas o más'},
+  {id:'resta1', op:'resta', nombre:'Quitín',        pista:'Una ronda de 10 restas o más con 2 o 3 estrellas'},
+  {id:'resta2', op:'resta', nombre:'Restolino',     pista:'Otra ronda de 10 restas o más con 2 o 3 estrellas'},
+  {id:'resta3', op:'resta', nombre:'Menosaurio',    pista:'Una ronda perfecta de 10 restas o más'},
+  {id:'mult1',  op:'mult',  nombre:'Dobletín',      pista:'Una ronda de 10 multiplicaciones o más con 2 o 3 estrellas'},
+  {id:'mult2',  op:'mult',  nombre:'Tablarín',      pista:'Otra ronda de 10 multiplicaciones o más con 2 o 3 estrellas'},
+  {id:'mult3',  op:'mult',  nombre:'Multiplón',     pista:'Una ronda perfecta de 10 multiplicaciones o más'},
+  {id:'div1',   op:'div',   nombre:'Partín',        pista:'Una ronda de 10 divisiones o más con 2 o 3 estrellas'},
+  {id:'div2',   op:'div',   nombre:'Cocientín',     pista:'Otra ronda de 10 divisiones o más con 2 o 3 estrellas'},
+  {id:'div3',   op:'div',   nombre:'Reparticornio', pista:'Una ronda perfecta de 10 divisiones o más'}
+];
+const COLOR_BICHI = {suma:['#E8505B','#F28C38','#D94F8C'], resta:['#3E8ED0','#36B3C2','#6A6FD8'], mult:['#E0A526','#9B5DE5','#E36F9B'], div:['#2E9E6B','#1FA39A','#5F9E2E']};
+function bichiSVG(b, atrapado){
+  const nivel = +b.id.slice(-1) - 1;            // 0, 1, 2
+  const c = atrapado ? COLOR_BICHI[b.op][nivel] : '#C9CCD8';
+  const sombra = atrapado ? 'rgba(27,36,64,.25)' : 'rgba(27,36,64,.12)';
+  let cuerpo = '';
+  if (b.op === 'suma') cuerpo = '<rect x="36" y="14" width="28" height="74" rx="14"/><rect x="13" y="37" width="74" height="28" rx="14"/>';
+  else if (b.op === 'resta') cuerpo = '<rect x="10" y="36" width="80" height="34" rx="17"/><rect x="22" y="66" width="10" height="16" rx="5"/><rect x="68" y="66" width="10" height="16" rx="5"/>';
+  else if (b.op === 'mult') cuerpo = '<rect x="38" y="8" width="24" height="84" rx="12" transform="rotate(45 50 50)"/><rect x="38" y="8" width="24" height="84" rx="12" transform="rotate(-45 50 50)"/>';
+  else cuerpo = '<rect x="10" y="42" width="80" height="24" rx="12"/><circle cx="50" cy="22" r="12"/><circle cx="50" cy="84" r="11"/>';
+  const cy = b.op === 'resta' ? 53 : b.op === 'div' ? 54 : 51;
+  let extra = '';
+  if (atrapado){
+    // cara
+    const ojos = nivel === 2 ? [[40,cy-4],[50,cy-7],[60,cy-4]] : [[42,cy-4],[58,cy-4]];
+    extra += ojos.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="5.2" fill="#fff"/><circle cx="${x+1}" cy="${y+.6}" r="2.6" fill="#1B2440"/><circle cx="${x+1.9}" cy="${y-.6}" r=".9" fill="#fff"/>`).join('');
+    extra += nivel === 1
+      ? `<path d="M43 ${cy+5} Q50 ${cy+12} 57 ${cy+5} Z" fill="#1B2440"/><path d="M47 ${cy+5} h6 v2.6 h-6 Z" fill="#fff"/>`
+      : `<path d="M43 ${cy+5} Q50 ${cy+11} 57 ${cy+5}" stroke="#1B2440" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+    extra += `<circle cx="${nivel === 2 ? 34 : 36}" cy="${cy+4}" r="3" fill="#fff" opacity=".35"/><circle cx="${nivel === 2 ? 66 : 64}" cy="${cy+4}" r="3" fill="#fff" opacity=".35"/>`;
+    // nivel 2: corona de estrella; nivel 1: antenas con números
+    if (nivel === 2) extra += '<path d="M50 0 l3.2 6.6 7.2 1 -5.2 5 1.3 7.2 -6.5 -3.4 -6.5 3.4 1.3 -7.2 -5.2 -5 7.2 -1 Z" fill="#F2C14E" stroke="#1B2440" stroke-width="1.5"/>';
+    if (nivel >= 1){
+      const sig = {suma:'+', resta:'−', mult:'×', div:'÷'}[b.op];
+      extra += `<text x="86" y="18" font-size="16" font-weight="700" fill="#1B2440" text-anchor="middle" font-family="Fredoka,sans-serif">${sig}</text>`;
+    }
+  } else {
+    extra = `<text x="50" y="${cy+8}" font-size="26" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka,sans-serif">?</text>`;
+  }
+  return `<span class="bichi"><svg viewBox="-4 -4 108 108" role="img" aria-label="${atrapado ? esc(b.nombre) : 'Bichi sin descubrir'}">
+    <g fill="${sombra}" transform="translate(2 4)">${cuerpo}</g><g fill="${c}" stroke="#1B2440" stroke-width="2.5">${cuerpo}</g>${extra}</svg></span>`;
+}
+// Ronda terminada: ¿consigue un bichi nuevo? Se decide una sola vez, en fin().
+function atraparBichi(g, est){
+  if (g.r < 10 || est < 2) return null;
+  const sig = BICHIS.find(b => b.op === g.op && !S.cri[b.id]);
+  if (!sig) return null;
+  if (sig.id.endsWith('3') && G.aciertos !== g.r) return null;
+  S.cri[sig.id] = Date.now(); guardar(); pintarCabecera();
+  return sig.id;
+}
 function cargar(){
-  const base = {puntos:0, ops:0, aciertos:0, mejorRacha:0, pruebasOk:0, ins:{}};
+  const base = {puntos:0, ops:0, aciertos:0, mejorRacha:0, pruebasOk:0, ins:{}, cri:{}};
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
     for (const k of ['puntos','ops','aciertos','mejorRacha','pruebasOk']){
@@ -475,6 +585,7 @@ function cargar(){
       base[k] = Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
     }
     if (s.ins && typeof s.ins === 'object') for (const i of INSIGNIAS) if (s.ins[i.id]) base.ins[i.id] = s.ins[i.id];
+    if (s.cri && typeof s.cri === 'object') for (const b of BICHIS) if (s.cri[b.id]) base.cri[b.id] = Number(s.cri[b.id]) || 1;
     return base;
   } catch (e){ return base; }
 }
@@ -483,6 +594,7 @@ function guardar(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch 
 function pintarCabecera(){
   $('#hPuntos').textContent = S.puntos;
   $('#hIns').textContent = INSIGNIAS.filter(i => S.ins[i.id]).length;
+  $('#hBichis').textContent = BICHIS.filter(b => S.cri[b.id]).length;
 }
 let toastT = null;
 function toast(html){
@@ -512,14 +624,20 @@ function leerHash(){
   if (!h) return null;
   const p = new URLSearchParams(h);
   if (!p.has('c') || !p.has('o')) return null;
-  return {
-    cfg: normalize({c:p.get('c'), op:p.get('o'), niv:p.get('n'), a:p.get('a'), b:p.get('b'),
-                    l:p.get('l'), e:p.get('e'), p:p.get('p'), z:p.get('z'), r:p.get('r')}),
-    alumno: p.get('m') === 'a'
-  };
+  const g = normalize({c:p.get('c'), op:p.get('o'), niv:p.get('n'), a:p.get('a'), b:p.get('b'),
+                       l:p.get('l'), e:p.get('e'), p:p.get('p'), z:p.get('z'), r:p.get('r'), rk:p.get('rk')});
+  // Si el enlace dice un nivel pero trae otros ajustes, es «personalizado» (así no cuenta para el ranking de ese nivel)
+  if (g.niv !== 'per'){
+    const ref = preset(g.c, g.op, g.niv);
+    if (['a','b','l','e','p','z'].some(k => ref[k] !== g[k])) g.niv = 'per';
+  }
+  return {cfg: g, alumno: p.get('m') === 'a'};
 }
 function hashDe(g){
-  return new URLSearchParams({c:g.c, o:g.op, n:g.niv, a:g.a, b:g.b, l:g.l, e:g.e, p:g.p ? 1 : 0, z:g.z, r:g.r, m:'a'}).toString();
+  const q = {c:g.c, o:g.op, n:g.niv, a:g.a, b:g.b, l:g.l, e:g.e, p:g.p ? 1 : 0, z:g.z, r:g.r};
+  if (!g.rk) q.rk = 0;
+  q.m = 'a';
+  return new URLSearchParams(q).toString();
 }
 
 /* ---------------- Panel del docente ---------------- */
@@ -530,8 +648,10 @@ function selectHTML(id, etiquetaTxt, opciones, valor){
 }
 const rango = ([lo, hi], f = cif) => Array.from({length: hi - lo + 1}, (_, i) => [lo + i, f(lo + i)]);
 
+function botonRanking(){ $('#btnRanking').classList.toggle('oculto', !cfg.rk); }
 function panel(){
   pantalla = 'panel'; G = null; clearTimeout(avanceT);
+  botonRanking();
   $('#chip').classList.add('oculto');
   const g = cfg, L = limites(g.c, g.op);
   let aj = '';
@@ -556,6 +676,7 @@ function panel(){
     aj += `<label class="check"><input type="checkbox" data-aj="p"${g.p ? ' checked' : ''}> Hacer la prueba (divisor × cociente + resto = dividendo)</label>`;
   }
   aj += selectHTML('r', 'Operaciones por ronda', [[5,'5'],[10,'10'],[15,'15'],[20,'20']], g.r);
+  aj += `<label class="check"><input type="checkbox" data-aj="rk"${g.rk ? ' checked' : ''}> 🏆 Permitir subir la puntuación al ranking de todos los colegios (con un apodo, nunca el nombre)</label>`;
 
   app.innerHTML = `
   <div class="panel">
@@ -592,7 +713,8 @@ function panel(){
     <div class="card crit">
       ${CRITERIOS[g.c]}<br>
       Fuente: Orden de 30 de mayo de 2023 (Andalucía), Anexo II, Matemáticas, publicada en el <a href="https://www.juntadeandalucia.es/eboja/2023/104/BOJA23-104-00208-9731-01_00284747.pdf" target="_blank" rel="noopener">BOJA n.º 104, de 2 de junio de 2023</a>.
-      La Orden no fija el número de cifras: los valores por defecto son una propuesta didáctica dentro de sus límites.
+      La Orden no fija el número de cifras: los valores por defecto son una propuesta didáctica dentro de sus límites.<br>
+      Privacidad: no se piden nombres ni cuentas. Al acabar una ronda, el alumno puede subir su puntuación al ranking de todos los colegios con un apodo que escribe él mismo: una sola palabra, y la web rechaza combinaciones de nombre y apellido y palabras malsonantes. Se envían el apodo, el curso, la operación, el nivel, los aciertos y los puntos, que se publican con la fecha y hora en una Hoja de Google. Como cualquier web, Google recibe la conexión del dispositivo al enviar o al ver el ranking. Puedes desactivar el ranking en los ajustes.
     </div>
   </div>`;
 }
@@ -606,9 +728,10 @@ app.addEventListener('click', ev => {
   const t = ev.target.closest('button');
   if (!t) return;
   if (pantalla === 'panel'){
-    if (t.dataset.curso){ cfg = preset(+t.dataset.curso, cfg.op, cfg.niv === 'per' ? 'cur' : cfg.niv); return panel(); }
-    if (t.dataset.op){ cfg = preset(cfg.c, t.dataset.op, cfg.niv === 'per' ? 'cur' : cfg.niv); return panel(); }
-    if (t.dataset.niv){ const r = cfg.r; cfg = preset(cfg.c, cfg.op, t.dataset.niv); cfg.r = r; return panel(); }
+    const rk = cfg.rk;
+    if (t.dataset.curso){ cfg = preset(+t.dataset.curso, cfg.op, cfg.niv === 'per' ? 'cur' : cfg.niv); cfg.rk = rk; return panel(); }
+    if (t.dataset.op){ cfg = preset(cfg.c, t.dataset.op, cfg.niv === 'per' ? 'cur' : cfg.niv); cfg.rk = rk; return panel(); }
+    if (t.dataset.niv){ const r = cfg.r; cfg = preset(cfg.c, cfg.op, t.dataset.niv); cfg.r = r; cfg.rk = rk; return panel(); }
     const act = t.dataset.act;
     if (act === 'probar') return empezar();
     if (act === 'enlace'){
@@ -634,6 +757,19 @@ app.addEventListener('click', ev => {
   if (pantalla === 'fin'){
     if (t.dataset.act === 'otra') return empezar();
     if (t.dataset.act === 'panel') return panel();
+    if (t.dataset.act === 'rk-cambiar'){ if (!bloqueado(G)){ editandoApodo = true; avisoApodo = ''; borradorApodo = null; pintarBloqueRanking(); enfocarApodo(); } return; }
+    if (t.dataset.act === 'rk-apodo') return guardarApodoEscrito();
+    if (t.dataset.act === 'rk-cancelar'){ editandoApodo = false; avisoApodo = ''; borradorApodo = null; return pintarBloqueRanking(); }
+    if (t.dataset.act === 'rk-subir') return subirPuntuacion();
+    if (t.dataset.act === 'rk-ver') return abrirRanking();
+  }
+  if (pantalla === 'ranking'){
+    if (t.dataset.act === 'rk-recargar') return cargarRanking();
+    if (t.dataset.act === 'rk-salir'){
+      if (RK.volver === 'fin' && G){ pantalla = 'fin'; return finPintar(); }
+      if (RK.volver === 'juego' && G){ pantalla = 'juego'; return pintarJuego(); }
+      return modoAlumno ? empezar() : panel();
+    }
   }
   if (t.dataset.act === 'salir') return panel();
 });
@@ -642,8 +778,8 @@ app.addEventListener('change', ev => {
   const el = ev.target;
   if (pantalla !== 'panel' || !el.dataset.aj) return;
   const k = el.dataset.aj;
-  const nuevo = Object.assign({}, cfg, {[k]: k === 'p' ? el.checked : el.value});
-  if (k !== 'r') nuevo.niv = 'per';
+  const nuevo = Object.assign({}, cfg, {[k]: (k === 'p' || k === 'rk') ? el.checked : el.value});
+  if (k !== 'r' && k !== 'rk') nuevo.niv = 'per';
   cfg = normalize(nuevo);
   panel();
 });
@@ -855,7 +991,7 @@ function comprobar(){
 
 let finDesde = 0;
 function fin(){
-  pantalla = 'fin';
+  pantalla = 'fin'; editandoApodo = false; avisoApodo = ''; borradorApodo = null;
   finDesde = Date.now();
   const g = G.cfg;
   const pct = G.aciertos / g.r;
@@ -863,10 +999,20 @@ function fin(){
   otorgar('primera');
   if (G.aciertos === g.r) otorgar('perfecta');
   if (est === 3) otorgar('m_' + g.op);
+  G.bichiNuevo = atraparBichi(g, est);
+  finPintar();
+}
+function finPintar(){
+  const g = G.cfg;
+  const pct = G.aciertos / g.r;
+  const est = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.4 ? 1 : 0;
   const frase = est === 3 ? '¡Ronda de campeonato!' : est === 2 ? '¡Muy buena ronda!' : est === 1 ? '¡Vas mejorando! Otra más y lo bordas.' : 'Cada error enseña algo. ¡Vamos a por otra!';
   app.innerHTML = `
   <div class="card fin-c">
-    <div class="estrellas" aria-label="${est} estrellas de 3">${[1,2,3].map(n => `<span class="${n <= est ? '' : 'off'}">⭐</span>`).join('')}</div>
+    <div class="fin-top">
+      <div class="estrellas" aria-label="${est} estrellas de 3">${[1,2,3].map(n => `<span class="${n <= est ? '' : 'off'}">⭐</span>`).join('')}</div>
+      ${G.bichiNuevo ? (b => `<div class="nuevo-bichi">${bichiSVG(b, true)}<div><small>¡Nuevo bichi!</small><b>${esc(b.nombre)}</b></div></div>`)(BICHIS.find(x => x.id === G.bichiNuevo)) : ''}
+    </div>
     <h2 style="margin:0;font-size:1.5em">${frase}</h2>
     <div class="stats">
       <div class="stat">Aciertos<b>${G.aciertos} / ${g.r}</b></div>
@@ -874,6 +1020,7 @@ function fin(){
       <div class="stat">Mejor racha<b>🔥 ${G.mejorRacha}</b></div>
     </div>
     ${G.nuevas.length ? `<div><b>Insignias nuevas</b><div class="ins-lista" style="margin-top:.4em">${G.nuevas.map(id => { const i = INSIGNIAS.find(x => x.id === id); return `<span class="ins nueva">${i.ico} ${esc(i.txt)}</span>`; }).join('')}</div></div>` : ''}
+    <div id="rkBloque">${bloqueRankingHTML()}</div>
     <div class="acciones" style="justify-content:center">
       <button class="big b-gold" data-act="otra">🔁 Otra ronda</button>
       ${modoAlumno ? '' : '<button class="big b-light" data-act="panel">⚙️ Cambiar configuración</button>'}
@@ -881,9 +1028,250 @@ function fin(){
   </div>`;
 }
 
+/* ---------------- Ranking compartido entre colegios ----------------
+   Se envía a un Formulario de Google (sin cuentas) y se lee de la Hoja publicada como CSV.
+   Solo viaja un código: versión|apodo|curso|operación|nivel|ronda|aciertos|puntos.
+   El apodo lo escribe el alumno, pero solo se admite UNA palabra (3-12 letras + hasta 2 números),
+   sin combinaciones de nombre y apellido ni palabras malsonantes. Esas mismas reglas se aplican
+   al LEER el ranking, así que lo que alguien envíe directamente al Formulario saltándose la web
+   tampoco se muestra. */
+const RANKING = {
+  form: 'https://docs.google.com/forms/d/e/1FAIpQLSe5RNnAd-7PTxVd6LhGXP8fmAC3wz2AhmWjb8KkFgp9hc8TSA/formResponse',
+  entrada: 'entry.1681289899',
+  csv: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSMK3TN9FNUjxxsFcKc4rPIoC9Jlxlu41_03wYll4_oh7SkWIwSvtfA30B9j3dtQFyoEFzmrE6VgUI3/pub?gid=1232284340&single=true&output=csv',
+  ronda: 10
+};
+// Nombres y apellidos frecuentes (sin tildes, en minúscula). No pretende ser completa: sirve para
+// impedir «nombre+apellido» o «apellido+apellido» escritos juntos.
+const NOMBRES = ('lucia sofia martina maria julia paula valeria emma daniela carla alba noa sara olivia carmen ana laura marta irene claudia elena lola vega alma chloe valentina jimena aitana adriana ainhoa alejandra andrea angela aroa blanca candela carlota cristina elsa eva gabriela gala ines isabel jana lara leire leyre lia luna manuela mar mia natalia nerea nora noelia patricia rocio rosa triana vera victoria zoe abril ariadna beatriz celia clara diana estela esther fatima helena iria judith laia lidia lorena macarena marina miriam nadia nuria pilar raquel rebeca silvia sonia susana tania yaiza yasmin aya salma amira maryam ikram malak anabel cayetana esperanza inmaculada consuelo dolores reyes soledad mercedes amparo montserrat ainara naiara nahia nayara amaia carolina veronica alicia almudena sandra rosario angeles josefa francisca antonia juana encarna lourdes '
+  + 'hugo martin lucas mateo leo daniel alejandro pablo manuel alvaro adrian enzo mario diego david oliver marcos thiago tiago marco alex javier izan bruno miguel antonio gonzalo liam gael marc carlos juan angel dylan nicolas jose sergio gabriel luca jorge dario iker samuel eric adam hector francisco rodrigo jesus erik amir jaime ian rayan aaron ivan pedro ruben alberto andres raul fernando luis rafael ignacio joaquin tomas vicente victor unai pau pol biel nil jan saul ismael mohamed mohammed youssef omar ayoub alonso cristian cristobal emilio felipe guillermo isaac jonathan julian lorenzo nacho oscar pepe ramon roberto santiago teo valentin xavier yeray abel alan axel borja ciro elias fran gerardo guille jairo joel jon kevin marcelo matias noel paco quique salvador simon aitor asier ander adri jesus josemaria joseantonio juanma manolo curro rafa toni dani pablito '
+  + 'yolanda paloma aurora olga eugenia gema jessica vanesa vanessa rosalia julieta ximena alexia ainoa irina iris emilia margarita alicia asuncion begona elisa eloisa fernanda guadalupe josefina leonor luisa matilde milagros noemi ofelia olivia penelope ramona rebeca regina sofia teresa valeria yaiza zaida aina maia ona '
+  + 'adolfo agustin alfonso alfredo arturo benito bernardo cesar domingo eduardo enrique eugenio federico gregorio gustavo jacobo leandro mauricio maximo nestor patricio ricardo rodolfo sebastian tobias ezequiel ernesto horacio leonel marcial octavio rogelio sixto valentino').split(' ');
+const APELLIDOS = ('garcia rodriguez gonzalez fernandez lopez martinez sanchez perez gomez martin jimenez ruiz hernandez diaz moreno alvarez munoz romero alonso gutierrez navarro torres dominguez vazquez ramos gil ramirez serrano blanco suarez molina morales ortega delgado castro ortiz rubio marin sanz nunez iglesias medina garrido santos castillo cortes lozano guerrero cano prieto mendez calvo cruz gallego vidal leon herrera marquez pena cabrera flores campos vega diez fuentes carrasco caballero nieto reyes aguilar pascual herrero santana lorenzo hidalgo montero ibanez gimenez ferrer duran vicente benitez mora santiago arias vargas carmona crespo roman pastor soto saez velasco soler moya esteban parra bravo gallardo rojas pardo merino franco espinosa izquierdo lara rivas silva rivera casado arroyo redondo camacho rey vera otero luque galan montes rios sierra segura carrillo marcos marti soriano mendoza robles bernal vila valero palacios pozo macias guzman toledo trujillo varela contreras bueno barrios sosa mesa palma tirado gordillo leal pavon morillo aguilera corrales navas lucas mena rivero alvarado cabeza quintero vallejo moreno marquez paredes sevillano barrera jurado ojeda escobar rincon osuna pineda salas cuesta alcantara bermudez ponce rosado sevilla benjumea maqueda orellana cordero mejias pacheco solis salazar chacon villar aranda alba exposito cabello amador heredia fajardo vela estevez acosta bautista pizarro calderon miranda manzano jaen conde roldan zamora rueda alarcon becerra lucena peralta cobos olmedo ayala carvajal').split(' ');
+// Palabras malsonantes: basta con que aparezcan dentro del apodo (SUBCAD) o que sean el apodo entero (EXACTAS)
+const SUBCAD = ('puta puto mierd joder jodid cabron gilipoll imbecil idiot subnormal maricon marica polla follar zorra pene vagina teta retrasad mongol pajer porno sexo sexy droga porro cocain nazi hitler fuck shit bitch dick cagar cagon meon mamon capullo pringad huevon boludo pendej perra guarr malparid hijoputa hijaputa culero chocho ojete bastard negrat sudaca boller travelo puter putill putit pedorr gordinfl retra').split(' ');
+const EXACTAS = ('culo culos culon cono conos pedo pedos caca cacas pis kkk hdp ptm mrd moro moros negro negros gorda gordo gordita gordito tonto tonta tontos tontas').split(' ');
+// Palabras normales que contienen una de las anteriores («Superrayo» lleva «perra», «Penélope» lleva «pene»…): se neutralizan antes de mirar
+const INOCENTES = /superr|hiperr|computa|computer|disputa|diputa|imputa|penelope|simeon|pateta|maricarmen|mobydick/g;
+// Apodos que parecen «nombre+apellido» pero no lo son
+const PERMITIDAS = ('leopardo gatopardo reyleon leonardo').split(' ');
+const NUM_EVITAR = [13, 18, 69, 88];   // números con connotaciones que no queremos en un apodo infantil
+const KEY_APODO = 'repasoOperaciones.apodo2';
+const RE_APODO = /^([A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{3,12})(\d{0,2})$/;
+const sinTildes = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+// ¿Contiene una palabra de «a» y otra de «b» sin solaparse?
+function contieneDos(t, a, b){
+  const largas = l => l.filter(x => x.length >= 4), cortas = l => l.filter(x => x.length <= 3);
+  // Palabras cortas («leo», «rey», «mar»…): solo cuentan si el apodo es exactamente x+y
+  if (cortas(a).some(x => t.startsWith(x) && b.includes(t.slice(x.length))) || a.some(x => t.startsWith(x) && cortas(b).includes(t.slice(x.length)))) return true;
+  a = largas(a); b = largas(b);
+  for (const x of a){
+    const i = t.indexOf(x);
+    if (i < 0) continue;
+    const resto = t.slice(0, i) + ' ' + t.slice(i + x.length);
+    if (b.some(y => resto.includes(y))) return true;
+  }
+  return false;
+}
+// Devuelve {ok:true, apodo} o {ok:false, motivo}
+function revisarApodo(txt){
+  const s = String(txt == null ? '' : txt).normalize('NFC').trim();
+  if (!s) return {ok:false, motivo:'Escribe un apodo.'};
+  if (/\s/.test(s)) return {ok:false, motivo:'Solo una palabra, sin espacios. ¡Nada de nombre y apellidos!'};
+  const m = RE_APODO.exec(s);
+  if (!m) return {ok:false, motivo:'Usa de 3 a 12 letras y, si quieres, hasta 2 números al final.'};
+  if (m[2] && NUM_EVITAR.includes(+m[2])) return {ok:false, motivo:'Elige otro número.'};
+  const t = sinTildes(m[1]);
+  // Variantes: sin letras repetidas («puuuta») y con las repeticiones reducidas a dos («pollla» → «polla»)
+  const vari = [t, t.replace(/(.)\1+/g, '$1'), t.replace(/(.)\1{2,}/g, '$1$1')].map(x => x.replace(INOCENTES, '_'));
+  if (EXACTAS.includes(t) || EXACTAS.includes(vari[2]) || vari.some(x => SUBCAD.some(p => x.includes(p)))) return {ok:false, motivo:'Ese apodo no vale. Elige otro.'};
+  const pareceNombre = !PERMITIDAS.includes(t) && (contieneDos(t, NOMBRES, APELLIDOS) || contieneDos(t, APELLIDOS, NOMBRES) || contieneDos(t, APELLIDOS, APELLIDOS)
+    || (t.length > 4 && APELLIDOS.includes(t.slice(1))));   // inicial + apellido («jgarcia»)
+  if (pareceNombre) return {ok:false, motivo:'Parece un nombre y un apellido. Inventa un apodo que no diga quién eres.'};
+  // Mayúscula solo al principio: así «YolandaBueno» se ve como «Yolandabueno» y no se lee como nombre completo
+  return {ok:true, apodo: m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() + m[2]};
+}
+const claveApodo = a => sinTildes(a);
+let APODO = (() => { try { const r = revisarApodo(localStorage.getItem(KEY_APODO)); if (r.ok) return r.apodo; } catch (e){} return null; })();
+function guardarApodo(){ try { if (APODO) localStorage.setItem(KEY_APODO, APODO); else localStorage.removeItem(KEY_APODO); } catch (e){} }
+let editandoApodo = false, avisoApodo = '', borradorApodo = null;
+
+// Máximo de puntos posible en una ronda de 10: 10 por acierto + bonus de racha (2,4,6,8,10…) + 5 por prueba
+function maxPuntos(op, conPrueba){
+  let total = 0;
+  for (let racha = 1; racha <= RANKING.ronda; racha++) total += 10 + (racha >= 3 ? Math.min(10, (racha - 2) * 2) : 0);
+  return total + (op === 'div' && conPrueba ? 5 * RANKING.ronda : 0);
+}
+// Una ronda cuenta para el ranking si es de 10 operaciones y de un nivel estándar (no personalizado)
+const rondaValeRanking = g => g.rk && g.r === RANKING.ronda && g.niv !== 'per';
+
+const RE_CODIGO = /^v2\|([^|]{1,20})\|([3-6])\|(suma|resta|mult|div)\|(cal|cur|ret)\|10\|(\d{1,2})\|(\d{1,3})$/;
+function leerCodigo(txt){
+  const m = RE_CODIGO.exec(String(txt).trim());
+  if (!m) return null;
+  const ap = revisarApodo(m[1]);
+  const c = +m[2], op = m[3], niv = m[4], aciertos = +m[5], puntos = +m[6];
+  if (!ap.ok || ap.apodo !== m[1] || aciertos > RANKING.ronda) return null;
+  const a = ap.apodo;
+  const conPrueba = op === 'div' && preset(c, 'div', niv).p;
+  if (puntos < 10 * aciertos || puntos > maxPuntos(op, conPrueba)) return null;   // puntuación imposible
+  if (aciertos < RANKING.ronda && puntos > maxPuntos(op, conPrueba) - 10) return null;
+  return {a, c, op, niv, aciertos, puntos};
+}
+function leerCSV(texto){
+  const filas = []; let fila = [], cur = '', q = false;
+  for (let i = 0; i < texto.length; i++){
+    const ch = texto[i];
+    if (q){ if (ch === '"'){ if (texto[i+1] === '"'){ cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ','){ fila.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r'){ if (ch === '\r' && texto[i+1] === '\n') i++; fila.push(cur); cur = ''; filas.push(fila); fila = []; }
+    else cur += ch;
+  }
+  if (cur !== '' || fila.length){ fila.push(cur); filas.push(fila); }
+  return filas;
+}
+// «16/12/2026 12:27:03» (Hoja en español) → milisegundos
+function leerFecha(s){
+  const n = /^(\d{5})(?:[.,](\d+))?$/.exec(String(s).trim());   // número de serie de Hojas (días desde 30/12/1899, hora local)
+  if (n){ const d = +(n[1] + '.' + (n[2] || 0)); const u = new Date(Date.UTC(1899, 11, 30) + Math.round(d * 864e5)); return new Date(u.getUTCFullYear(), u.getUTCMonth(), u.getUTCDate(), u.getUTCHours(), u.getUTCMinutes(), u.getUTCSeconds()).getTime(); }
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(String(s).trim());
+  if (!m) return NaN;
+  return new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)).getTime();
+}
+
+const bloqueado = juego => juego.enviado === 'enviando' || juego.enviado === 'ok';
+function subirPuntuacion(){
+  if (!G || bloqueado(G) || !rondaValeRanking(G.cfg) || !APODO || editandoApodo) return;
+  const juego = G, g = G.cfg;
+  const codigo = ['v2', APODO, g.c, g.op, g.niv, RANKING.ronda, G.aciertos, G.puntos].join('|');
+  if (!leerCodigo(codigo)){ G.enviado = 'novale'; return pintarBloqueRanking(); }   // nunca enviamos algo que el propio ranking descartaría
+  const body = new URLSearchParams();
+  body.set(RANKING.entrada, codigo);
+  G.enviado = 'enviando'; pintarBloqueRanking();
+  const fin = estado => { juego.enviado = estado; if (G === juego && pantalla === 'fin') pintarBloqueRanking(); };
+  fetch(RANKING.form, {method:'POST', mode:'no-cors', body}).then(() => fin('ok'), () => fin('error'));
+}
+
+function bloqueRankingHTML(){
+  const g = G.cfg;
+  if (!g.rk) return '';
+  if (!rondaValeRanking(g)) return `<div class="rk-box"><small>🏆 El ranking de todos los colegios solo cuenta rondas de 10 operaciones en los niveles Calentamiento, Curso o Reto.</small></div>`;
+  let accion;
+  if (G.enviado === 'ok') accion = `<b>✅ ¡Enviada!</b><small>Tu puntuación aparecerá en el ranking dentro de unos minutos. Si no sale, comprueba la conexión a internet.</small><button class="big b-light" data-act="rk-ver">🏆 Ver ranking</button>`;
+  else if (G.enviado === 'enviando') accion = `<small>Enviando…</small>`;
+  else if (G.enviado === 'novale') accion = `<small>Esta ronda no se puede subir al ranking porque sus ajustes no coinciden con los del nivel.</small>`;
+  else if (!APODO || editandoApodo) return `<div class="rk-box">
+    <div>🏆 Ranking de todos los colegios · inventa tu apodo:</div>
+    <div class="apodo-form">
+      <input id="apodoIn" type="text" maxlength="14" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ej.: Rayo7" value="${esc(borradorApodo != null ? borradorApodo : (APODO || ''))}" aria-label="Tu apodo">
+      <button class="big b-navy" data-act="rk-apodo">Guardar</button>
+      ${APODO ? '<button class="big b-light" data-act="rk-cancelar">Cancelar</button>' : ''}
+    </div>
+    ${avisoApodo ? `<small style="color:var(--red)">${esc(avisoApodo)}</small>` : '<small>Una sola palabra, de 3 a 12 letras (puedes añadir 2 números). <b>Nunca tu nombre y apellidos</b>: que nadie sepa quién eres.</small>'}
+  </div>`;
+  else accion = `${G.enviado === 'error' ? '<small style="color:var(--red)">No se ha podido enviar. ¿Hay internet? Prueba otra vez.</small>' : ''}
+      <button class="big b-navy" data-act="rk-subir">🌍 Subir mi puntuación al ranking</button>
+      <small>Se envía tu apodo, el curso, la operación, el nivel, los aciertos y los puntos. Nada más.</small>`;
+  return `<div class="rk-box">
+    <div>🏆 Ranking de todos los colegios · tu apodo:</div>
+    <div class="apodo">${esc(APODO)}${bloqueado(G) || G.enviado === 'novale' ? '' : ' <button class="dado" data-act="rk-cambiar" title="Cambiar mi apodo">✏️</button>'}</div>
+    ${accion}
+  </div>`;
+}
+function guardarApodoEscrito(){
+  const el = document.getElementById('apodoIn');
+  if (!el || !G || bloqueado(G)) return;
+  const r = revisarApodo(el.value);
+  if (!r.ok){ avisoApodo = r.motivo; borradorApodo = el.value.slice(0, 14); pintarBloqueRanking(); return enfocarApodo(); }
+  APODO = r.apodo; editandoApodo = false; avisoApodo = ''; borradorApodo = null; guardarApodo(); pintarBloqueRanking();
+  const subir = document.querySelector('[data-act="rk-subir"]'); if (subir) subir.focus();   // el siguiente Enter sube la puntuación
+}
+function enfocarApodo(){ const el = document.getElementById('apodoIn'); if (el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+function pintarBloqueRanking(){
+  const el = document.getElementById('rkBloque');
+  if (el) el.innerHTML = bloqueRankingHTML();
+}
+
+/* --- Pantalla del ranking --- */
+const RK = {c:4, op:'suma', niv:'cur', periodo:'semana', filas:null, error:false, cargando:false, volver:'panel'};
+function cargarRanking(){
+  RK.cargando = true; RK.error = false; pintarRanking();
+  fetch(RANKING.csv + '&t=' + Date.now(), {cache:'no-store'})
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(t => {
+      RK.filas = leerCSV(t).slice(1).map(f => {
+        const d = leerCodigo(f[1] || '');
+        if (!d) return null;
+        d.t = leerFecha(f[0]);
+        return Number.isFinite(d.t) ? d : null;
+      }).filter(Boolean);
+      RK.cargando = false; pintarRanking();
+    })
+    .catch(() => { RK.cargando = false; RK.error = true; pintarRanking(); });
+}
+function abrirRanking(){
+  if (!(G ? G.cfg : cfg).rk) return;   // el docente lo ha desactivado
+  clearTimeout(avanceT);
+  RK.volver = pantalla === 'ranking' ? RK.volver : pantalla;
+  const base = G ? G.cfg : cfg;
+  RK.c = base.c; RK.op = base.op; RK.niv = base.niv === 'per' ? 'cur' : base.niv;
+  pantalla = 'ranking';
+  cargarRanking();
+}
+function tablaRanking(){
+  if (RK.cargando && !RK.filas) return '<p class="rk-nota">Cargando el ranking…</p>';
+  if (RK.error) return '<p class="rk-nota">No se ha podido cargar el ranking. Comprueba la conexión a internet.</p>';
+  const desde = RK.periodo === 'semana' ? Date.now() - 7 * 864e5 : 0;
+  const mejor = new Map();   // mejor ronda de cada apodo
+  for (const f of RK.filas || []){
+    if (f.c !== RK.c || f.op !== RK.op || f.niv !== RK.niv || f.t < desde) continue;
+    const k = claveApodo(f.a);
+    const m = mejor.get(k);
+    if (!m || f.aciertos > m.aciertos || (f.aciertos === m.aciertos && (f.puntos > m.puntos || (f.puntos === m.puntos && f.t < m.t)))) mejor.set(k, f);
+  }
+  const lista = [...mejor.values()].sort((x, y) => y.aciertos - x.aciertos || y.puntos - x.puntos || x.t - y.t);
+  if (!lista.length) return '<p class="rk-nota">Todavía no hay puntuaciones en esta categoría. ¡Sé el primero!</p>';
+  const yo = APODO ? claveApodo(APODO) : '';
+  const medalla = i => ['🥇','🥈','🥉'][i] || (i + 1);
+  const fecha = t => new Date(t).toLocaleDateString('es-ES', {day:'numeric', month:'short'});
+  let filas = lista.slice(0, 10).map((f, i) => `<tr class="${claveApodo(f.a) === yo ? 'yo' : ''}"><td class="pos">${medalla(i)}</td><td>${esc(f.a)}</td><td>${f.aciertos}/10</td><td>⭐ ${f.puntos}</td><td>${esc(fecha(f.t))}</td></tr>`).join('');
+  const miPos = (yo ? lista.findIndex(f => claveApodo(f.a) === yo) : -1);
+  if (miPos >= 10){ const f = lista[miPos]; filas += `<tr class="yo"><td class="pos">${miPos + 1}</td><td>${esc(f.a)}</td><td>${f.aciertos}/10</td><td>⭐ ${f.puntos}</td><td>${esc(fecha(f.t))}</td></tr>`; }
+  return `<table class="rk-tabla"><thead><tr><th></th><th>Apodo</th><th>Aciertos</th><th>Puntos</th><th>Fecha</th></tr></thead><tbody>${filas}</tbody></table>`;
+}
+function pintarRanking(){
+  if (pantalla !== 'ranking') return;
+  const sel = (id, opts, v) => `<select data-rk="${id}">${opts.map(([k, t]) => `<option value="${k}"${String(k) === String(v) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+  app.innerHTML = `
+  <div class="card">
+    <h2 style="font-size:1.3em">🏆 Ranking de todos los colegios</h2>
+    <div class="rk-filtros">
+      <label>Curso ${sel('c', [3,4,5,6].map(c => [c, c + '.º']), RK.c)}</label>
+      <label>Operación ${sel('op', Object.entries(OPS).map(([k, o]) => [k, o.nombre]), RK.op)}</label>
+      <label>Nivel ${sel('niv', Object.entries(NIVELES), RK.niv)}</label>
+      <label>Periodo ${sel('periodo', [['semana','Últimos 7 días'],['siempre','Desde siempre']], RK.periodo)}</label>
+      <button class="big b-light" data-act="rk-recargar" style="font-size:.9em">🔄 Actualizar</button>
+    </div>
+    ${tablaRanking()}
+    <p class="rk-nota">Cuentan rondas de 10 operaciones; sale la mejor de cada apodo. Las puntuaciones nuevas tardan unos minutos en aparecer.
+      ${APODO ? `Tu apodo en este dispositivo: <b>${esc(APODO)}</b>.` : ''}</p>
+    <div class="acciones"><button class="big b-gold" data-act="rk-salir">← Volver</button></div>
+  </div>`;
+}
+app.addEventListener('change', ev => {
+  const el = ev.target;
+  if (pantalla !== 'ranking' || !el.dataset.rk) return;
+  const k = el.dataset.rk;
+  RK[k] = k === 'c' ? +el.value : el.value;
+  pintarRanking();
+});
+
 /* ---------------- Teclado físico ---------------- */
 document.addEventListener('keydown', ev => {
   if (document.querySelector('.modal')){ if (ev.key === 'Escape') document.querySelector('.modal').remove(); return; }
+  if (ev.target && ev.target.id === 'apodoIn'){ if (ev.key === 'Enter' && !ev.isComposing){ ev.preventDefault(); guardarApodoEscrito(); } return; }
+  if (pantalla === 'fin' && ev.target && ev.target.closest && ev.target.closest('button, input, select, a') && (ev.key === 'Enter' || ev.key === ' ')) return;   // Enter sobre un botón: que haga lo del botón
   if (ev.repeat) return;
   if (pantalla === 'fin' && ev.key === 'Enter'){ ev.preventDefault(); if (Date.now() - finDesde > 1200) empezar(); return; }
   if (pantalla !== 'juego' || !G) return;
@@ -902,8 +1290,11 @@ document.addEventListener('keydown', ev => {
 $('#btnPuntos').addEventListener('click', () => {
   const m = document.createElement('div');
   m.className = 'modal';
-  m.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-label="Mis insignias">
-    <h2>🏅 Mis insignias <small>· guardadas solo en este dispositivo</small></h2>
+  m.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-label="Mis bichis e insignias">
+    <h2>🐾 Mis bichis <small>· ${BICHIS.filter(b => S.cri[b.id]).length} de ${BICHIS.length} · guardados solo en este dispositivo</small></h2>
+    <div class="album">${BICHIS.map((b, i) => `<div class="ficha ${S.cri[b.id] ? '' : 'no'}">${bichiSVG(b, !!S.cri[b.id])}<span class="n">${({suma:'+', resta:'−', mult:'×', div:'÷'})[b.op]} · ${b.id.slice(-1)}</span><b>${S.cri[b.id] ? esc(b.nombre) : '???'}</b>${S.cri[b.id] ? '' : `<span class="n">${esc(b.pista)}</span>`}</div>`).join('')}</div>
+    <h2>🏅 Mis insignias</h2>
+    <p class="rk-nota" style="margin-top:0">Al ranking de todos los colegios solo llega lo que subas tú al acabar una ronda: tu apodo${APODO ? ` (<b>${esc(APODO)}</b>)` : ''}, el curso, la operación, el nivel y tu puntuación.</p>
     <div class="stats" style="justify-content:flex-start;margin-bottom:.8em">
       <div class="stat">Puntos<b>⭐ ${S.puntos}</b></div>
       <div class="stat">Operaciones<b>${S.ops}</b></div>
@@ -918,13 +1309,14 @@ $('#btnPuntos').addEventListener('click', () => {
   m.addEventListener('click', ev => {
     const b = ev.target.closest('button');
     if (ev.target === m || (b && b.dataset.m === 'cerrar')) return m.remove();
-    if (b && b.dataset.m === 'borrar' && confirm('¿Borrar todos los puntos e insignias de este dispositivo?')){
-      S = {puntos:0, ops:0, aciertos:0, mejorRacha:0, pruebasOk:0, ins:{}};
+    if (b && b.dataset.m === 'borrar' && confirm('¿Borrar todos los puntos, insignias y bichis de este dispositivo?')){
+      S = {puntos:0, ops:0, aciertos:0, mejorRacha:0, pruebasOk:0, ins:{}, cri:{}}; if (G) G.bichiNuevo = null;
       guardar(); pintarCabecera(); m.remove();
     }
   });
   document.body.appendChild(m);
 });
+$('#btnRanking').addEventListener('click', () => { if (!document.querySelector('.modal')) abrirRanking(); });
 $('#btnFull').addEventListener('click', () => {
   const d = document.documentElement;
   if (!document.fullscreenElement){ (d.requestFullscreen || d.webkitRequestFullscreen || (() => {})).call(d); }
@@ -937,6 +1329,7 @@ function iniciar(){
   if (h){ cfg = h.cfg; modoAlumno = h.alumno; }
   else modoAlumno = false;
   pintarCabecera();
+  botonRanking();
   if (modoAlumno) empezar(); else panel();
 }
 window.addEventListener('hashchange', iniciar);

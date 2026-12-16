@@ -1,6 +1,8 @@
-# Repaso de operaciones · 3.º a 6.º de Primaria
+# Bichicuentas · Repaso de operaciones de 3.º a 6.º de Primaria
 
 Web gratuita para que el alumnado practique **suma, resta, multiplicación y división**, por curso y por nivel de dificultad.
+
+Cada buena ronda consigue un **bichi**: 12 criaturas originales, tres por operación, con la forma de su signo (+ − × ÷). Las rondas de 10 operaciones o más con 2 o 3 estrellas consiguen el siguiente bichi; el último de cada familia pide una ronda perfecta. Se coleccionan en el álbum del botón ⭐.
 
 **Abrir:** https://maestrojavi72.github.io/repaso-operaciones/
 
@@ -17,9 +19,18 @@ Web gratuita para que el alumnado practique **suma, resta, multiplicación y div
 
 La web funciona en la pizarra digital, el ordenador y la tablet, con un teclado numérico en pantalla.
 
+**🏆 Ranking de todos los colegios**
+- Al acabar una ronda de 10 operaciones (niveles Calentamiento, Curso o Reto), el alumno puede subir su puntuación con un **apodo que inventa él mismo**: una sola palabra de 3 a 12 letras, con hasta 2 números al final.
+- La web no admite nombre y apellidos: rechaza los espacios, las combinaciones de nombre y apellido frecuentes (también escritas juntas, como «LuciaGarcia») y las palabras malsonantes. Esos filtros se aplican también al mostrar el ranking.
+- Se compara por curso, operación y nivel. Sale la mejor ronda de cada apodo, de los últimos 7 días o de siempre.
+- Si el docente no quiere usarlo, puede desactivarlo en el panel antes de generar el enlace.
+
 **Privacidad**
-- No pide nombres ni cuentas y no envía datos.
-- Los puntos y las insignias se guardan solo en el propio dispositivo.
+- No pide nombres ni cuentas.
+- Los puntos, las insignias y los bichis se guardan solo en el propio dispositivo.
+- Al ranking solo llega lo que el alumno decide subir: el apodo, el curso, la operación, el nivel, los aciertos y los puntos. Ni nombres, ni correos, ni colegio.
+- Esos datos se publican, con la fecha y la hora del envío, en una Hoja de Google. Al subir una puntuación o ver el ranking, el dispositivo se conecta a Google, como con cualquier web.
+- Como no hay cuentas, alguien con conocimientos técnicos podría enviar puntuaciones falsas. La web descarta las que son imposibles. Ningún filtro de palabras es perfecto: los apodos inadecuados que se cuelen se retiran a mano del ranking.
 
 ## Referencia curricular
 
