@@ -117,6 +117,20 @@ main{padding:1em;max-width:1400px;margin:0 auto}
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
+/* ---------- Tablas de multiplicar ---------- */
+.fila-tabla{display:flex;align-items:center;justify-content:center;gap:.16em;font-size:clamp(34px,min(7vw,13vh),120px);white-space:nowrap}
+.fila-tabla .cell{width:.6em}
+.fila-tabla .box{min-width:1.35em}
+.sol-tabla{display:block;line-height:1.2;font-size:clamp(26px,min(4.5vw,7vh),70px);font-weight:600}
+.num{min-width:2.9em;text-align:center;padding:.5em .6em}
+.tablas-ver{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:.7em;margin:.2em 0 1em}
+.tabla-c{background:var(--cream);border-radius:16px;padding:.5em .8em .6em;font-variant-numeric:tabular-nums;max-width:22em;width:100%;justify-self:center}
+.tabla-c h3{margin:0 0 .3em;font-size:1em;text-align:center;background:var(--navy);color:#fff;border-radius:10px;padding:.15em 0}
+.tabla-c div{display:flex;justify-content:space-between;font-weight:500;line-height:1.45;padding:0 .4em}
+.tabla-c div:nth-child(odd){background:rgba(27,36,64,.05);border-radius:8px}
+.tabla-c b{color:var(--red)}
+.tablas-ver.una{font-size:1.25em}
+
 /* ---------- Fin de ronda ---------- */
 .fin-c{text-align:center;display:grid;gap:.8em;justify-items:center;padding:1.5em}
 .estrellas{font-size:clamp(48px,9vw,120px);letter-spacing:.1em}
@@ -217,8 +231,13 @@ const OPS = {
   suma:  {nombre:'Suma',           signo:'+'},
   resta: {nombre:'Resta',          signo:'−'},
   mult:  {nombre:'Multiplicación', signo:'×'},
-  div:   {nombre:'División',       signo:'÷'}
+  div:   {nombre:'División',       signo:'÷'},
+  tablas:{nombre:'Tablas',         signo:'×', ico:'🧮'}
 };
+const TIPOS_TABLA = {dir:'Directa · 7 × 8 = ?', hue:'Con hueco · 7 × ? = 56', mix:'Mezcla de las dos'};
+const TODAS = [1,2,3,4,5,6,7,8,9,10];
+// Propuesta por curso: en 3.º, las más fáciles y directas; desde 4.º, del 2 al 10 con huecos
+const DEFTABLAS = {3:{t:[2,3,4,5,10], q:'dir'}, 4:{t:TODAS.slice(1), q:'mix'}, 5:{t:TODAS.slice(1), q:'mix'}, 6:{t:TODAS.slice(1), q:'mix'}};
 const NIVELES = {cal:'🟢 Calentamiento', cur:'🟡 Curso', ret:'🔴 Reto'};
 const LLEVADAS = {sin:'Sin llevadas', con:'Con llevadas', muchas:'Muchas llevadas', mix:'Mezcla'};
 const EXACTA = {exacta:'Exactas', noexacta:'No exactas', mix:'Exactas y no exactas'};
@@ -250,9 +269,18 @@ function limites(c, op){
 const clampInt = (v, [lo, hi], def) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : def; };
 const pick = (v, obj, def) => Object.prototype.hasOwnProperty.call(obj, v) ? v : def;
 
+function leerTablas(v, def){
+  const l = (Array.isArray(v) ? v : String(v == null ? '' : v).split('-')).map(Number);
+  const t = TODAS.filter(n => l.includes(n));
+  return t.length ? t : def.slice();
+}
+const rondaDe = r => [5,10,15,20].includes(+r) ? +r : 10;
+const quiereRanking = v => !(v === false || v === '0' || v === 0);   // ranking compartido: activado salvo que el docente lo quite
 function normalize(x){
   const c = [3,4,5,6].includes(+x.c) ? +x.c : 4;
   const op = pick(x.op, OPS, 'suma');
+  // Tablas: sin niveles ni cifras; guarda qué tablas (t) y qué tipo de pregunta (q)
+  if (op === 'tablas') return {c, op, niv:'per', t: leerTablas(x.t, DEFTABLAS[c].t), q: pick(x.q, TIPOS_TABLA, DEFTABLAS[c].q), r: rondaDe(x.r), rk: quiereRanking(x.rk)};
   const L = limites(c, op);
   const d = DEF[op][c];
   let a = clampInt(x.a, L.a, d[0]), b = clampInt(x.b, L.b, d[1]);
@@ -266,12 +294,13 @@ function normalize(x){
     e: pick(x.e, EXACTA, 'mix'),
     p: x.p === true || x.p === '1' || x.p === 1,
     z: pick(x.z, CEROS, 'mix'),
-    r: [5,10,15,20].includes(+x.r) ? +x.r : 10,
-    rk: !(x.rk === false || x.rk === '0' || x.rk === 0)   // ranking compartido: activado salvo que el docente lo quite
+    r: rondaDe(x.r),
+    rk: quiereRanking(x.rk)
   };
 }
 
 function preset(c, op, niv){
+  if (op === 'tablas') return normalize({c, op});
   const [a, b] = DEF[op][c];
   const g = {c, op, niv, a, b, l: op === 'mult' ? 'mix' : 'con', e:'mix', p:false, z:'mix', r:10, rk:true};
   if (op === 'div'){ g.e = DIVDEF[c].e; g.p = DIVDEF[c].p; }
@@ -288,7 +317,14 @@ function preset(c, op, niv){
 }
 
 const cif = n => n === 1 ? '1 cifra' : n + ' cifras';
+const enLista = l => l.length < 2 ? String(l[0]) : l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1];
+function nombreTablas(t){
+  if (t.length === 1) return 'Tabla del ' + t[0];
+  const seguidas = t.length >= 3 && t[t.length - 1] - t[0] === t.length - 1;
+  return 'Tablas del ' + (seguidas ? `${t[0]} al ${t[t.length - 1]}` : enLista(t));
+}
 function describir(g){
+  if (g.op === 'tablas') return `${nombreTablas(g.t)} · ${g.q === 'dir' ? 'directas (7 × 8 = ?)' : g.q === 'hue' ? 'con hueco (7 × ? = 56)' : 'directas y con hueco'}`;
   if (g.op === 'suma' || g.op === 'resta'){
     let t = `${g.a} ${OPS[g.op].signo} ${g.b} cifras · ${LLEVADAS[g.l].toLowerCase()}`;
     if (g.op === 'resta' && g.z !== 'mix') t += ' · ' + (g.z === 'si' ? 'con ceros en el minuendo' : 'sin ceros en el minuendo');
@@ -306,7 +342,7 @@ function describir(g){
   t += g.p ? ' · con prueba' : ' · sin prueba';
   return t;
 }
-const etiqueta = g => `${g.c}.º · ${OPS[g.op].nombre} · ${g.niv === 'per' ? '⚙️ Personalizado' : NIVELES[g.niv]}`;
+const etiqueta = g => g.op === 'tablas' ? `${g.c}.º · 🧮 ${nombreTablas(g.t)}` : `${g.c}.º · ${OPS[g.op].nombre} · ${g.niv === 'per' ? '⚙️ Personalizado' : NIVELES[g.niv]}`;
 
 /* ---------------- Utilidades numéricas ---------------- */
 const digitsOf = n => String(n).split('').map(Number);
@@ -489,6 +525,24 @@ function genDiv(g){
   }, [p => cumpleCeros(g.z, digitsOf(p.q).includes(0))]);
 }
 
+const barajar = l => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--){ const j = R(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// Ronda de tablas: reparte las preguntas entre las tablas elegidas y no repite ninguna hasta agotar esa tabla
+function planTablas(g){
+  const mazos = {}, plan = [];
+  let turno = [];
+  const tipos = barajar(Array.from({length: g.r}, (_, i) => g.q === 'mix' ? (i % 2 ? 'hue' : 'dir') : g.q));
+  for (let i = 0; i < g.r; i++){
+    if (!turno.length) turno = barajar(g.t);
+    const x = turno.pop();
+    if (!mazos[x] || !mazos[x].length) mazos[x] = barajar(TODAS);
+    let y = mazos[x].pop();
+    const ant = plan[i - 1];
+    if (ant && ant.x === x && ant.y === y && mazos[x].length){ const otro = mazos[x].pop(); mazos[x].push(y); y = otro; }   // al rebarajar, nunca dos iguales seguidas
+    plan.push({x, y, tipo: tipos[i], ans: tipos[i] === 'hue' ? y : x * y});
+  }
+  return plan;
+}
+
 function nuevoProblema(g, usados){
   let p, clave;
   for (let t = 0; t < 25; t++){
@@ -516,7 +570,9 @@ const INSIGNIAS = [
   {id:'m_mult',   ico:'✖️', txt:'3 estrellas en multiplicaciones'},
   {id:'m_div',    ico:'➗', txt:'3 estrellas en divisiones'},
   {id:'prueba10', ico:'🔍', txt:'Detective de la prueba: 10 pruebas bien hechas'},
-  {id:'cien',     ico:'💯', txt:'100 operaciones resueltas'}
+  {id:'cien',     ico:'💯', txt:'100 operaciones resueltas'},
+  {id:'m_tablas', ico:'🧮', txt:'3 estrellas en tablas'},
+  {id:'tablastop', ico:'👑', txt:'Ronda perfecta de 10 o más con las tablas del 2 al 9 mezcladas'}
 ];
 /* ---------------- Bichis: criaturas originales hechas con los signos de cada operación ----------------
    Una ronda de 10 o más operaciones con 2-3 estrellas consigue el siguiente bichi de esa operación.
@@ -616,7 +672,7 @@ function otorgar(id){
 let cfg = preset(4, 'suma', 'cur');
 let modoAlumno = false;
 let G = null;            // partida en curso
-let pantalla = 'panel';  // panel | juego | fin
+let pantalla = 'panel';  // panel | tablas | juego | fin | ranking
 let avanceT = null;
 
 function leerHash(){
@@ -625,7 +681,7 @@ function leerHash(){
   const p = new URLSearchParams(h);
   if (!p.has('c') || !p.has('o')) return null;
   const g = normalize({c:p.get('c'), op:p.get('o'), niv:p.get('n'), a:p.get('a'), b:p.get('b'),
-                       l:p.get('l'), e:p.get('e'), p:p.get('p'), z:p.get('z'), r:p.get('r'), rk:p.get('rk')});
+                       l:p.get('l'), e:p.get('e'), p:p.get('p'), z:p.get('z'), r:p.get('r'), rk:p.get('rk'), t:p.get('t'), q:p.get('q')});
   // Si el enlace dice un nivel pero trae otros ajustes, es «personalizado» (así no cuenta para el ranking de ese nivel)
   if (g.niv !== 'per'){
     const ref = preset(g.c, g.op, g.niv);
@@ -634,7 +690,7 @@ function leerHash(){
   return {cfg: g, alumno: p.get('m') === 'a'};
 }
 function hashDe(g){
-  const q = {c:g.c, o:g.op, n:g.niv, a:g.a, b:g.b, l:g.l, e:g.e, p:g.p ? 1 : 0, z:g.z, r:g.r};
+  const q = g.op === 'tablas' ? {c:g.c, o:g.op, t:g.t.join('-'), q:g.q, r:g.r} : {c:g.c, o:g.op, n:g.niv, a:g.a, b:g.b, l:g.l, e:g.e, p:g.p ? 1 : 0, z:g.z, r:g.r};
   if (!g.rk) q.rk = 0;
   q.m = 'a';
   return new URLSearchParams(q).toString();
@@ -648,14 +704,17 @@ function selectHTML(id, etiquetaTxt, opciones, valor){
 }
 const rango = ([lo, hi], f = cif) => Array.from({length: hi - lo + 1}, (_, i) => [lo + i, f(lo + i)]);
 
-function botonRanking(){ $('#btnRanking').classList.toggle('oculto', !cfg.rk); }
+// Las tablas no entran en el ranking: no sería justo comparar la del 2 con todas mezcladas
+const conRanking = g => g.rk && g.op !== 'tablas';
+function botonRanking(){ $('#btnRanking').classList.toggle('oculto', !conRanking(cfg)); }
 function panel(){
   pantalla = 'panel'; G = null; clearTimeout(avanceT);
   botonRanking();
   $('#chip').classList.add('oculto');
-  const g = cfg, L = limites(g.c, g.op);
+  const g = cfg, L = limites(g.c, g.op), esT = g.op === 'tablas';
   let aj = '';
-  if (g.op === 'suma' || g.op === 'resta'){
+  if (esT){ /* sin cifras que ajustar */ }
+  else if (g.op === 'suma' || g.op === 'resta'){
     const lb = g.op === 'resta' ? [L.b[0], g.a] : L.b;
     aj += selectHTML('a', g.op === 'suma' ? 'Cifras del 1.er sumando' : 'Cifras del minuendo', rango(L.a), g.a);
     aj += selectHTML('b', g.op === 'suma' ? 'Cifras del 2.º sumando' : 'Cifras del sustraendo', rango(lb), g.b);
@@ -676,7 +735,7 @@ function panel(){
     aj += `<label class="check"><input type="checkbox" data-aj="p"${g.p ? ' checked' : ''}> Hacer la prueba (divisor × cociente + resto = dividendo)</label>`;
   }
   aj += selectHTML('r', 'Operaciones por ronda', [[5,'5'],[10,'10'],[15,'15'],[20,'20']], g.r);
-  aj += `<label class="check"><input type="checkbox" data-aj="rk"${g.rk ? ' checked' : ''}> 🏆 Permitir subir la puntuación al ranking de todos los colegios (con un apodo, nunca el nombre)</label>`;
+  if (!esT) aj += `<label class="check"><input type="checkbox" data-aj="rk"${g.rk ? ' checked' : ''}> 🏆 Permitir subir la puntuación al ranking de todos los colegios (con un apodo, nunca el nombre)</label>`;
 
   app.innerHTML = `
   <div class="panel">
@@ -686,21 +745,31 @@ function panel(){
     </div>
     <div class="card">
       <h2>2. Operación</h2>
-      <div class="opts">${Object.entries(OPS).map(([k, o]) => `<button class="opt" data-op="${k}" aria-pressed="${g.op === k}"><span class="sg">${o.signo}</span>${o.nombre}</button>`).join('')}</div>
+      <div class="opts">${Object.entries(OPS).map(([k, o]) => `<button class="opt" data-op="${k}" aria-pressed="${g.op === k}"><span class="sg">${o.ico || o.signo}</span>${o.nombre}</button>`).join('')}</div>
+    </div>
+    ${esT ? `<div class="card">
+      <h2>3. Tablas <small>· marca una, varias o todas</small></h2>
+      <div class="opts">${TODAS.map(n => `<button class="opt num" data-tabla="${n}" aria-pressed="${g.t.includes(n)}" aria-label="Tabla del ${n}">${n}</button>`).join('')}
+        <button class="opt" data-tabla="todas" aria-pressed="${g.t.length === TODAS.length}">Todas</button></div>
+      <div class="resumen">${esc(describir(g))}</div>
     </div>
     <div class="card">
+      <h2>4. Tipo de pregunta</h2>
+      <div class="opts">${Object.entries(TIPOS_TABLA).map(([k, t]) => `<button class="opt" data-tipo="${k}" aria-pressed="${g.q === k}">${t}</button>`).join('')}</div>
+    </div>` : `<div class="card">
       <h2>3. Nivel <small>· «Curso» es la propuesta para ${g.c}.º; puedes ajustarlo abajo</small></h2>
       <div class="opts">${Object.entries(NIVELES).map(([k, t]) => `<button class="opt" data-niv="${k}" aria-pressed="${g.niv === k}">${t}</button>`).join('')}
         ${g.niv === 'per' ? '<span class="opt" aria-pressed="true">⚙️ Personalizado</span>' : ''}</div>
       <div class="resumen">${esc(describir(g))}</div>
-    </div>
+    </div>`}
     <div class="card">
-      <h2>4. Ajustes <small>· opcional</small></h2>
+      <h2>${esT ? 5 : 4}. Ajustes <small>· opcional</small></h2>
       <div class="ajustes">${aj}</div>
     </div>
     <div class="card">
       <div class="acciones">
         <button class="big b-gold" data-act="probar">▶ Probar ahora</button>
+        ${esT ? `<button class="big b-light" data-act="ver-tablas">📖 Ver ${g.t.length === 1 ? 'la tabla' : 'las tablas'}</button>` : ''}
         <button class="big b-navy" data-act="enlace">🔗 Generar enlace para la clase</button>
       </div>
       <div class="enlace" id="enlace">
@@ -714,9 +783,28 @@ function panel(){
       ${CRITERIOS[g.c]}<br>
       Fuente: Orden de 30 de mayo de 2023 (Andalucía), Anexo II, Matemáticas, publicada en el <a href="https://www.juntadeandalucia.es/eboja/2023/104/BOJA23-104-00208-9731-01_00284747.pdf" target="_blank" rel="noopener">BOJA n.º 104, de 2 de junio de 2023</a>.
       La Orden no fija el número de cifras: los valores por defecto son una propuesta didáctica dentro de sus límites.<br>
-      Privacidad: no se piden nombres ni cuentas. Al acabar una ronda, el alumno puede subir su puntuación al ranking de todos los colegios con un apodo que escribe él mismo: una sola palabra, y la web rechaza combinaciones de nombre y apellido y palabras malsonantes. Se envían el apodo, el curso, la operación, el nivel, los aciertos y los puntos, que se publican con la fecha y hora en una Hoja de Google. Como cualquier web, Google recibe la conexión del dispositivo al enviar o al ver el ranking. Puedes desactivar el ranking en los ajustes.
+      Privacidad: no se piden nombres ni cuentas. Al acabar una ronda, el alumno puede subir su puntuación al ranking de todos los colegios con un apodo que escribe él mismo: una sola palabra, y la web rechaza combinaciones de nombre y apellido y palabras malsonantes. Se envían el apodo, el curso, la operación, el nivel, los aciertos y los puntos, que se publican con la fecha y hora en una Hoja de Google. Como cualquier web, Google recibe la conexión del dispositivo al enviar o al ver el ranking. ${esT ? 'Las tablas no entran en el ranking.' : 'Puedes desactivar el ranking en los ajustes.'}
     </div>
   </div>`;
+}
+
+/* ---------------- Tablas para consultar (antes de empezar o al acabar) ---------------- */
+function verTablas(){
+  clearTimeout(avanceT);
+  pantalla = 'tablas'; G = null;
+  botonRanking();
+  const chip = $('#chip'); chip.textContent = etiqueta(cfg); chip.classList.remove('oculto');
+  const una = cfg.t.length === 1;
+  app.innerHTML = `
+  <div class="card">
+    <h2 style="font-size:1.3em">📖 ${una ? 'Repasa la tabla' : 'Repasa las tablas'} antes de empezar</h2>
+    <div class="acciones" style="margin-bottom:.8em">
+      <button class="big b-gold" data-act="empezar">▶ Empezar</button>
+      ${modoAlumno ? '' : '<button class="big b-light" data-act="panel">⚙️ Cambiar configuración</button>'}
+    </div>
+    <div class="tablas-ver ${una ? 'una' : ''}">${cfg.t.map(x => `<section class="tabla-c"><h3>Tabla del ${x}</h3>${TODAS.map(y => `<div><span>${x} × ${y}</span><b>${x * y}</b></div>`).join('')}</section>`).join('')}</div>
+  </div>`;
+  window.scrollTo(0, 0);
 }
 
 function enlaceClase(){
@@ -732,7 +820,16 @@ app.addEventListener('click', ev => {
     if (t.dataset.curso){ cfg = preset(+t.dataset.curso, cfg.op, cfg.niv === 'per' ? 'cur' : cfg.niv); cfg.rk = rk; return panel(); }
     if (t.dataset.op){ cfg = preset(cfg.c, t.dataset.op, cfg.niv === 'per' ? 'cur' : cfg.niv); cfg.rk = rk; return panel(); }
     if (t.dataset.niv){ const r = cfg.r; cfg = preset(cfg.c, cfg.op, t.dataset.niv); cfg.r = r; cfg.rk = rk; return panel(); }
+    if (t.dataset.tabla){
+      const n = +t.dataset.tabla;
+      const l = t.dataset.tabla === 'todas' ? TODAS : cfg.t.includes(n) ? cfg.t.filter(x => x !== n) : cfg.t.concat(n);
+      if (!l.length) return toast('Tiene que quedar al menos una tabla');
+      cfg = normalize(Object.assign({}, cfg, {t: l})); panel();
+      return app.querySelector(`[data-tabla="${t.dataset.tabla}"]`).focus();   // con teclado, seguir marcando desde aquí
+    }
+    if (t.dataset.tipo){ cfg = normalize(Object.assign({}, cfg, {q: t.dataset.tipo})); panel(); return app.querySelector(`[data-tipo="${t.dataset.tipo}"]`).focus(); }
     const act = t.dataset.act;
+    if (act === 'ver-tablas') return verTablas();
     if (act === 'probar') return empezar();
     if (act === 'enlace'){
       $('#enlaceTxt').value = enlaceClase();
@@ -750,12 +847,17 @@ app.addEventListener('click', ev => {
     }
     if (act === 'abrir'){ window.open($('#enlaceTxt').value, '_blank', 'noopener'); return; }
   }
+  if (pantalla === 'tablas'){
+    if (t.dataset.act === 'empezar') return empezar();
+    if (t.dataset.act === 'panel') return panel();
+  }
   if (pantalla === 'juego'){
     if (t.dataset.k !== undefined) return tecla(t.dataset.k);
     if (t.dataset.f){ if (G.fase === 'resp'){ G.activo = t.dataset.f; pintarJuego(); } return; }
   }
   if (pantalla === 'fin'){
     if (t.dataset.act === 'otra') return empezar();
+    if (t.dataset.act === 'ver-tablas') return verTablas();
     if (t.dataset.act === 'panel') return panel();
     if (t.dataset.act === 'rk-cambiar'){ if (!bloqueado(G)){ editandoApodo = true; avisoApodo = ''; borradorApodo = null; pintarBloqueRanking(); enfocarApodo(); } return; }
     if (t.dataset.act === 'rk-apodo') return guardarApodoEscrito();
@@ -789,15 +891,18 @@ function camposDe(g){ return g.op === 'div' ? (g.p ? ['q','r','pp','pt'] : ['q',
 
 function empezar(){
   clearTimeout(avanceT);
-  G = {cfg: Object.assign({}, cfg), i:0, aciertos:0, puntos:0, racha:0, mejorRacha:0, usados:new Set(), nuevas:[], prob:null};
+  G = {cfg: Object.assign({}, cfg), plan:null, i:0, aciertos:0, puntos:0, racha:0, mejorRacha:0, usados:new Set(), nuevas:[], prob:null};
+  if (cfg.op === 'tablas') G.plan = planTablas(cfg);
   pantalla = 'juego';
   const chip = $('#chip'); chip.textContent = etiqueta(cfg); chip.classList.remove('oculto');
   siguiente();
 }
+// En tablas, los repasos de los fallos se añaden a la ronda como preguntas extra
+const totalRonda = () => G.plan ? G.plan.length : G.cfg.r;
 function siguiente(){
   clearTimeout(avanceT);
-  if (G.i >= G.cfg.r) return fin();
-  G.prob = nuevoProblema(G.cfg, G.usados);
+  if (G.i >= totalRonda()) return fin();
+  G.prob = G.plan ? G.plan[G.i] : nuevoProblema(G.cfg, G.usados);
   G.campos = camposDe(G.cfg);
   G.val = Object.fromEntries(G.campos.map(c => [c, '']));
   G.activo = G.campos[0];
@@ -817,7 +922,7 @@ function cajaHTML(campo, ancho, extra = ''){
   let cls = 'box';
   if (G.fase === 'resp' && G.activo === campo) cls += ' act';
   if (G.fase === 'fb' && G.res && G.res.estado[campo]) cls += ' fin ' + G.res.estado[campo];
-  return `<button class="${cls} ${extra}" data-f="${campo}" aria-label="${esc(NOMBRE_CAMPO[campo])}">${celdas(v, ancho)}</button>`;
+  return `<button class="${cls} ${extra}" data-f="${campo}" aria-label="${G.prob.tipo === 'hue' ? 'Número que falta' : esc(NOMBRE_CAMPO[campo])}">${celdas(v, ancho)}</button>`;
 }
 const NOMBRE_CAMPO = {res:'Resultado', q:'Cociente', r:'Resto', pp:'Prueba: producto', pt:'Prueba: total'};
 
@@ -831,6 +936,13 @@ function tableroVertical(){
   h += `<div class="vrow">${cajaHTML('res', W)}</div>`;
   if (G.fase === 'fb' && G.res && !G.res.ok) h += `<div class="vrow solrow pop">${celdas(p.ans, W)}</div>`;
   return h + '</div>';
+}
+
+function tableroTablas(){
+  const p = G.prob, hue = p.tipo === 'hue';
+  const n = v => `<span>${celdas(v, 1)}</span>`;
+  return `<div class="op fila-tabla" role="group" aria-label="${hue ? `${p.x} por cuánto es ${p.x * p.y}` : `${p.x} por ${p.y}`}">${n(p.x)}<span class="sign">×</span>${
+    hue ? cajaHTML('res', 2) : n(p.y)}<span>=</span>${hue ? n(p.x * p.y) : cajaHTML('res', 3)}</div>`;
 }
 
 function tableroDivision(){
@@ -862,14 +974,16 @@ function tableroDivision(){
 
 function pintarJuego(){
   const g = G.cfg;
-  const pct = Math.round(100 * G.i / g.r);
+  const total = totalRonda();
+  const pct = Math.round(100 * G.i / total);
+  const nPreg = G.plan ? G.plan.slice(0, G.i + 1).filter(p => !p.repaso).length : G.i + 1;
   const esDiv = g.op === 'div';
   const enFb = G.fase === 'fb';
   const teclas = ['7','8','9','4','5','6','1','2','3','bk','0','ok'];
   app.innerHTML = `
   <div class="juego">
     <div class="estado">
-      <span class="pill">${Math.min(G.i + 1, g.r)} / ${g.r}</span>
+      <span class="pill">${G.prob.repaso ? '🔁 Repaso' : `${Math.min(nPreg, g.r)} / ${g.r}`}</span>
       <div class="barra" aria-hidden="true"><i style="width:${pct}%"></i></div>
       <span class="pill">✅ ${G.aciertos}</span>
       <span class="pill fuego ${G.racha >= 3 ? 'on' : ''}">🔥 ${G.racha}</span>
@@ -877,7 +991,7 @@ function pintarJuego(){
       ${modoAlumno ? '' : '<button class="hbtn" data-act="salir" style="background:var(--navy)">✕ Salir</button>'}
     </div>
     <div class="tablero ${G.anim || ''}">
-      ${esDiv ? tableroDivision() : tableroVertical()}
+      ${esDiv ? tableroDivision() : G.plan ? tableroTablas() : tableroVertical()}
       <div class="msg ${G.res ? (G.res.ok ? 'ok' : 'mal') : ''}" aria-live="polite">${G.msg}</div>
     </div>
     <div class="teclado">
@@ -887,7 +1001,7 @@ function pintarJuego(){
         return `<button class="tecla ${cls}" data-k="${k}" ${enFb ? 'disabled' : ''} aria-label="${k === 'bk' ? 'Borrar' : k === 'ok' ? 'Comprobar' : k}">${txt}</button>`;
       }).join('')}
       ${G.campos.length > 1 && !enFb ? `<button class="tecla sig" data-k="tab">Siguiente casilla ➜</button>` : ''}
-      ${enFb ? `<button class="tecla next" data-k="next">${G.i + 1 >= g.r ? 'Ver resultados 🏁' : 'Siguiente operación ▶'}</button>` : ''}
+      ${enFb ? `<button class="tecla next" data-k="next">${G.i + 1 >= total ? 'Ver resultados 🏁' : 'Siguiente operación ▶'}</button>` : ''}
     </div>
   </div>`;
   G.anim = '';
@@ -901,7 +1015,7 @@ function tecla(k){
   }
   const c = G.activo;
   if (/^\d$/.test(k)){
-    if (G.val[c].length >= 9) return;
+    if (G.val[c].length >= (G.plan ? 3 : 9)) return;
     G.val[c] = (G.val[c] === '0' ? '' : G.val[c]) + k;
   } else if (k === 'bk'){
     G.val[c] = G.val[c].slice(0, -1);
@@ -920,7 +1034,7 @@ function comprobar(){
   const vacio = G.campos.find(c => G.val[c] === '');
   if (vacio){
     G.activo = vacio;
-    G.msg = vacio === 'res' ? 'Escribe el resultado.' : vacio === 'q' ? 'Escribe el cociente.' : vacio === 'r' ? 'Escribe el resto (si no sobra nada, pon 0).' : 'Completa la prueba.';
+    G.msg = p.tipo === 'hue' ? 'Escribe el número que falta.' : vacio === 'res' ? 'Escribe el resultado.' : vacio === 'q' ? 'Escribe el cociente.' : vacio === 'r' ? 'Escribe el resto (si no sobra nada, pon 0).' : 'Completa la prueba.';
     G.anim = 'shake';
     return pintarJuego();
   }
@@ -958,13 +1072,20 @@ function comprobar(){
   }
   let pts = 0;
   S.ops++;
-  if (ok){
+  if (p.repaso){
+    // Pregunta extra de repaso: da puntos, pero no cuenta para los aciertos ni cambia la racha
+    if (ok){ pts = 5; S.aciertos++; }
+  } else if (ok){
     G.aciertos++; G.racha++; S.aciertos++;
     G.mejorRacha = Math.max(G.mejorRacha, G.racha);
     S.mejorRacha = Math.max(S.mejorRacha, G.racha);
     pts = 10 + (G.racha >= 3 ? Math.min(10, (G.racha - 2) * 2) : 0);
   } else {
     G.racha = 0;
+    if (G.plan){   // se vuelve a preguntar un poco más adelante en la misma ronda
+      G.plan.splice(Math.min(G.i + 4, G.plan.length), 0, Object.assign({}, p, {repaso: true}));
+      extra += '<small>🔁 Fíjate bien: te la volveré a preguntar.</small>';
+    }
   }
   if (pruebaOk){ pts += 5; S.pruebasOk++; }
   G.puntos += pts; S.puntos += pts;
@@ -977,10 +1098,10 @@ function comprobar(){
   const FRASES_OK = ['¡Correcto!', '¡Genial!', '¡Muy bien!', '¡Perfecto!', '¡Así se hace!'];
   let sol;
   if (g.op === 'div') sol = `Cociente ${p.q} y resto ${p.r}.`;
-  else sol = `${p.x} ${OPS[g.op].signo} ${p.y} = ${p.ans}`;
+  else sol = `${p.x} ${OPS[g.op].signo} ${p.y} = ${G.plan ? p.x * p.y : p.ans}`;
   G.msg = ok
-    ? `${FRASES_OK[R(0, FRASES_OK.length - 1)]} +${pts} ⭐${G.racha >= 3 ? ` · 🔥 racha de ${G.racha}` : ''}${extra}`
-    : `Casi. La solución es: <b>${esc(sol)}</b>${pruebaOk ? ' (+5 ⭐ por la prueba)' : ''}${extra}`;
+    ? `${FRASES_OK[R(0, FRASES_OK.length - 1)]} +${pts} ⭐${G.racha >= 3 && !p.repaso ? ` · 🔥 racha de ${G.racha}` : ''}${extra}`
+    : `${G.plan ? `Casi. Es: <b class="sol-tabla solrow">${esc(sol)}</b>` : `Casi. La solución es: <b>${esc(sol)}</b>`}${pruebaOk ? ' (+5 ⭐ por la prueba)' : ''}${extra}`;
   G.res = {ok, estado};
   G.fase = 'fb';
   G.fbDesde = Date.now();
@@ -999,6 +1120,7 @@ function fin(){
   otorgar('primera');
   if (G.aciertos === g.r) otorgar('perfecta');
   if (est === 3) otorgar('m_' + g.op);
+  if (g.op === 'tablas' && G.aciertos === g.r && g.r >= 10 && [2,3,4,5,6,7,8,9].every(n => g.t.includes(n))) otorgar('tablastop');
   G.bichiNuevo = atraparBichi(g, est);
   finPintar();
 }
@@ -1023,6 +1145,7 @@ function finPintar(){
     <div id="rkBloque">${bloqueRankingHTML()}</div>
     <div class="acciones" style="justify-content:center">
       <button class="big b-gold" data-act="otra">🔁 Otra ronda</button>
+      ${g.op === 'tablas' ? `<button class="big b-light" data-act="ver-tablas">📖 Ver ${g.t.length === 1 ? 'la tabla' : 'las tablas'}</button>` : ''}
       ${modoAlumno ? '' : '<button class="big b-light" data-act="panel">⚙️ Cambiar configuración</button>'}
     </div>
   </div>`;
@@ -1103,7 +1226,7 @@ function maxPuntos(op, conPrueba){
   return total + (op === 'div' && conPrueba ? 5 * RANKING.ronda : 0);
 }
 // Una ronda cuenta para el ranking si es de 10 operaciones y de un nivel estándar (no personalizado)
-const rondaValeRanking = g => g.rk && g.r === RANKING.ronda && g.niv !== 'per';
+const rondaValeRanking = g => conRanking(g) && g.r === RANKING.ronda && g.niv !== 'per';
 
 const RE_CODIGO = /^v2\|([^|]{1,20})\|([3-6])\|(suma|resta|mult|div)\|(cal|cur|ret)\|10\|(\d{1,2})\|(\d{1,3})$/;
 function leerCodigo(txt){
@@ -1155,7 +1278,7 @@ function subirPuntuacion(){
 
 function bloqueRankingHTML(){
   const g = G.cfg;
-  if (!g.rk) return '';
+  if (!conRanking(g)) return '';
   if (!rondaValeRanking(g)) return `<div class="rk-box"><small>🏆 El ranking de todos los colegios solo cuenta rondas de 10 operaciones en los niveles Calentamiento, Curso o Reto.</small></div>`;
   let accion;
   if (G.enviado === 'ok') accion = `<b>✅ ¡Enviada!</b><small>Tu puntuación aparecerá en el ranking dentro de unos minutos. Si no sale, comprueba la conexión a internet.</small><button class="big b-light" data-act="rk-ver">🏆 Ver ranking</button>`;
@@ -1211,7 +1334,7 @@ function cargarRanking(){
     .catch(() => { RK.cargando = false; RK.error = true; pintarRanking(); });
 }
 function abrirRanking(){
-  if (!(G ? G.cfg : cfg).rk) return;   // el docente lo ha desactivado
+  if (!conRanking(G ? G.cfg : cfg)) return;   // el docente lo ha desactivado
   clearTimeout(avanceT);
   RK.volver = pantalla === 'ranking' ? RK.volver : pantalla;
   const base = G ? G.cfg : cfg;
@@ -1248,7 +1371,7 @@ function pintarRanking(){
     <h2 style="font-size:1.3em">🏆 Ranking de todos los colegios</h2>
     <div class="rk-filtros">
       <label>Curso ${sel('c', [3,4,5,6].map(c => [c, c + '.º']), RK.c)}</label>
-      <label>Operación ${sel('op', Object.entries(OPS).map(([k, o]) => [k, o.nombre]), RK.op)}</label>
+      <label>Operación ${sel('op', Object.entries(OPS).filter(([k]) => k !== 'tablas').map(([k, o]) => [k, o.nombre]), RK.op)}</label>
       <label>Nivel ${sel('niv', Object.entries(NIVELES), RK.niv)}</label>
       <label>Periodo ${sel('periodo', [['semana','Últimos 7 días'],['siempre','Desde siempre']], RK.periodo)}</label>
       <button class="big b-light" data-act="rk-recargar" style="font-size:.9em">🔄 Actualizar</button>
@@ -1274,6 +1397,7 @@ document.addEventListener('keydown', ev => {
   if (pantalla === 'fin' && ev.target && ev.target.closest && ev.target.closest('button, input, select, a') && (ev.key === 'Enter' || ev.key === ' ')) return;   // Enter sobre un botón: que haga lo del botón
   if (ev.repeat) return;
   if (pantalla === 'fin' && ev.key === 'Enter'){ ev.preventDefault(); if (Date.now() - finDesde > 1200) empezar(); return; }
+  if (pantalla === 'tablas' && ev.key === 'Enter' && !(ev.target && ev.target.closest && ev.target.closest('button'))){ ev.preventDefault(); return empezar(); }
   if (pantalla !== 'juego' || !G) return;
   if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
   const k = ev.key;
@@ -1330,7 +1454,8 @@ function iniciar(){
   else modoAlumno = false;
   pintarCabecera();
   botonRanking();
-  if (modoAlumno) empezar(); else panel();
+  if (modoAlumno && cfg.op === 'tablas') verTablas();   // primero puede mirar las tablas
+  else if (modoAlumno) empezar(); else panel();
 }
 window.addEventListener('hashchange', iniciar);
 iniciar();

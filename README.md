@@ -1,6 +1,6 @@
 # Bichicuentas · Repaso de operaciones de 3.º a 6.º de Primaria
 
-Web gratuita para que el alumnado practique **suma, resta, multiplicación y división**, por curso y por nivel de dificultad.
+Web gratuita para que el alumnado practique **suma, resta, multiplicación y división**, además de las **tablas de multiplicar**, por curso y por nivel de dificultad.
 
 Cada buena ronda consigue un **bichi**: 12 criaturas originales, tres por operación, con la forma de su signo (+ − × ÷). Las rondas de 10 operaciones o más con 2 o 3 estrellas consiguen el siguiente bichi; el último de cada familia pide una ronda perfecta. Se coleccionan en el álbum del botón ⭐.
 
@@ -18,6 +18,12 @@ Cada buena ronda consigue un **bichi**: 12 criaturas originales, tres por operac
 3. Pulsa **«Generar enlace para la clase»** y comparte el enlace: el alumnado entra directamente en ese nivel.
 
 La web funciona en la pizarra digital, el ordenador y la tablet, con un teclado numérico en pantalla.
+
+**🧮 Tablas de multiplicar**
+- Elige una, varias o todas las tablas, del 1 al 10, y el tipo de pregunta: directa (7 × 8 = ?), con hueco (7 × ? = 56) o mezcladas.
+- Antes de empezar se pueden consultar las tablas elegidas.
+- Si se falla una pregunta, vuelve a salir más adelante en la misma ronda como repaso: da puntos, pero no cambia el número de aciertos.
+- Tienen puntos e insignias propias, sin cronómetro. No entran en el ranking ni consiguen bichis.
 
 **🏆 Ranking de todos los colegios**
 - Al acabar una ronda de 10 operaciones (niveles Calentamiento, Curso o Reto), el alumno puede subir su puntuación con un **apodo que inventa él mismo**: una sola palabra de 3 a 12 letras, con hasta 2 números al final.
